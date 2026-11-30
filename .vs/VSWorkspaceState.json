@@ -3,11 +3,13 @@
     "",
     "\\database",
     "\\docs",
+    "\\docs\\README_resources",
     "\\public",
     "\\public\\css",
     "\\public\\images",
-    "\\public\\images\\sprites",
+    "\\public\\images\\resources",
     "\\public\\js"
   ],
+  "SelectedNode": "\\public\\images\\resources\\Placeholder-Image.png",
   "PreviewInSolutionExplorer": false
 }

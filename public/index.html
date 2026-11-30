@@ -14,54 +14,160 @@
 
 <body>
     <!-- Navbar -->
-    <nav aria-label="Primary Navigation">
-        <ul class="topnav">
+    <nav id="prim-nav">
+        <ul id="topnav">
             <li id="logo">
-                <a href="/" aria-current="page">
-                    <img src="images\logo.png" alt="Parking Better site logo." />
+                <a href="/" aria-current="page" class="nav-btn">
+                    <img class="logo-img" src="images\logo.png" alt="Parking Better site logo."/>
                 </a>
             </li>
             <li>
                 <button class="nav-btn" data-target="clientele">
                     <img src="images\sprites\dropdownarrow.png" alt="">
-                    <span class="nav-label">Parking Better</span>
+                    <span class="nav-label">PARKING BETTER</span>
                 </button>
             </li>
             <li>
-                <button>
+                <button class="nav-btn" data-target="searchup">
                     <img src="images\sprites\dropdownarrow.png" alt="">
-                    <span class="nav-label">Find Parking</span>
+                    <span class="nav-label">FIND PARKING</span>
                 </button>
             </li>
             <li>
-                <button>
+                <button class="nav-btn" data-target="history">
                     <img src="images\sprites\dropdownarrow.png" alt="">
-                    <span class="nav-label">Recent Carparks</span>
+                    <span class="nav-label">RECENT CARPARKS</span>
                 </button>
             </li>
             <li>
-                <button>
+                <button class="nav-btn" data-target="account">
                     <img src="images\sprites\dropdownarrow.png" alt="">
-                    <span class="nav-label">Account</span>
+                    <span class="nav-label">ACCOUNT</span>
                 </button>
             </li>
         </ul>
     </nav>
 
     <!-- Subnav -->
-    <div>
-        
+    <div id="subnav-wrapper">
+        <div id="clientele" class="subnav-menu inactive">
+            <ul>
+                <li>
+                    <a href="/business.html" class="nav-btn subnav-btn">
+                        <span class="subnav-label">Business</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/" class="nav-btn subnav-btn">
+                        <span class="subnav-label">Public</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div id="searchup" class="subnav-menu inactive">
+            <ul>
+                <li>
+                    <a href="/search.html" class="nav-btn subnav-btn">
+                        <span class="subnav-label"></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div id="history" class="subnav-menu inactive">
+            <h2>Last Carparks</h2>
+            <div id="history-list">
+                <!--shows the last few, insert using code-->
+            </div>
+        </div>
+        <div id="account" class="subnav-menu inactive">
+            <h2 class="subnav-label" id="account-heading">Account</h2>
+            <ul>
+                <li><!--signup-->
+                    <div id="account-list">
+                        <!--shows either sign in/sign up, or account pages-->
+                    </div>
+                </li>
+                <li><!--signin-->
+
+                </li>
+            </ul>
+        </div>
     </div>
 
     <!-- Body -->
     <main>
-        <div class="container">
+        <div>
+            <section class="top-section">
+                <div class="general-desc">
+                    <img class="desc-img" src="images\resources\carpark-pixabay-1.jpg" alt="Image of empty car park." />
+                    <span class="desc-text">
+                        placeholder text here
+                    </span>
+                </div>
+                <div class="landing-desc">
+                    <ul class="desc-list">
+                        <li id="left-desc">
+                            <div class="container small-container">
+                                <div class="desc-cont-text">
+                                    <span class="desc-text">
+                                        placeholder text here
+                                    </span>
+                                </div>
+                                <img src="images\resources\Placeholder-Image.png"/>
+                            </div>
+                        </li>
+                        <li id="right-desc">
+                            <div class="container small-container">
+                                <div class="desc-cont-text">
+                                    <span>
+                                        placeholder text here
+                                    </span>
+                                </div>
+                                <img src="images\resources\Placeholder-Image.png" />
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            <section class="searchup">
 
+            </section>
         </div>
     </main>
 
     <!-- Footer -->
     <footer>
+        <ul>
+            <li>
+                <ul>
+                    <li>
+                        <a href="/" aria-current="page" class="">
+                            <img class="logo-img" src="images\logo.png" alt="Parking Better site logo." />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/about.html" class="footer-link">
+                            <span>About</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li hidden>
+                <ul>
+                    <li>
+                        <a href="/" aria-current="page" class="">
+                            <img src="images\logo.png" alt="Parking Better site logo." />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/about.html" class="footer-link">
+                            <span>About</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+        <span>ParkingBetter.com©, sponsored by PbP Corp. (LeadPipe Corporation) </span>
     </footer>
     <script src="js/app.js"></script>
 </body>

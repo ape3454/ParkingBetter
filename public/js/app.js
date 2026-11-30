@@ -1,28 +1,3 @@
-let result = "";
-fetch("./frontEndData.json")
-  .then(function (response) {
-    return response.json();
-  })
-  .then(function (data) {
-    appendData(data);
-  })
-  .catch(function (err) {
-    console.log("error: " + err);
-  });
-function appendData(data) {
-  data.forEach(({ name, image, hyperlink, about, language } = rows) => {
-    result += `
-        <div class="card">
-        <img class="card-image" src="${image}" alt="Product image for the ${name} VSCode extension."/>
-        <h1 class="card-name">${name}</h1>
-        <p class="card-about">${about}</p>
-        <a class="card-link" href="${hyperlink}"><button class="btn">Read More</button></a>
-        </div>
-        `;
-  });
-  document.querySelector(".container").innerHTML = result;
-}
-
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     navigator.serviceWorker
@@ -31,3 +6,36 @@ if ("serviceWorker" in navigator) {
       .catch((err) => console.log("service worker not registered", err));
   });
 }
+
+const navWrapper = document.getElementById("topnav");
+const navButtons = document.querySelectorAll(".nav-btn");
+const navBtnArrows = Array.from(navButtons).map(button => button.querySelector("img"));
+const subnavWrapper = document.getElementById("subnav-wrapper");
+const subnavMenus = document.querySelectorAll(".subnav-menu");
+
+navButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const targetId = button.getAttribute('data-target');
+        console.log(targetId);
+        const targetMenu = document.getElementById(targetId);
+        const isAlreadyActive = button.classList.contains('active');
+        const childArrow = button.firstElementChild;
+        console.log(isAlreadyActive);
+
+        navButtons.forEach(btn => btn.classList.remove('active'));
+        navButtons.forEach(btn => btn.firstElementChild.classList.remove("arrow-open"));
+        subnavMenus.forEach(menu => menu.classList.add('inactive'));
+
+        if (isAlreadyActive) {
+            subnavWrapper.classList.remove("open");
+            targetMenu.classList.add("inactive");
+            childArrow.classList.remove("arrow-open");
+        }
+        else {
+            button.classList.add("active");
+            targetMenu.classList.remove("inactive");
+            subnavWrapper.classList.add("open");
+            childArrow.classList.add("arrow-open");
+        };
+    });
+});

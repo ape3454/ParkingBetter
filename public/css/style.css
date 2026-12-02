@@ -1,6 +1,10 @@
 @import url("https://fonts.googleapis.com/css?family=Nunito:400,700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Asimovian&display=swap");
 
+:root {
+    --divider-color: #027ca7;
+}
+
     * {
         margin: 0;
         padding: 0;
@@ -26,7 +30,6 @@
     }
     nav button {
         border: none;
-        
     }
     .logo-img {
         width: 100px;
@@ -41,7 +44,7 @@
         display: flex;
         flex-direction: row;
         width: 100%;
-        border-bottom: 6px groove #027ca7;
+        border-bottom: 6px groove var(--divider-color);
     }
     nav li {
         margin-top: 14px;
@@ -64,7 +67,7 @@
         font-size: 20px;
     }
     div#subnav-wrapper {
-        border-bottom: 9px solid #027ca7;
+        border-bottom: 9px solid var(--divider-color);
     }
     div#subnav-wrapper ul {
         list-style: none;
@@ -104,6 +107,16 @@
     div.general-desc {
         
     }
+    .desc-text {
+        font-weight: bold;
+
+    }
+    div.general-desc span.desc-text{
+        display: inline-flex;
+        width: 70%;
+        justify-content: center;
+        font-size: 1.8rem;
+    }
     ul.desc-list {
         display: flex;
         list-style: none;
@@ -118,10 +131,10 @@
         justify-content: space-between;
     }
     ul.desc-list img {
-        height: 100%;
         max-width: 60%;
+        height: auto;
         object-fit: contain;
-        aspect-ratio: 5 / 4;
+        overflow: hidden;
     }
     img.desc-img {
         width: 100%;
@@ -129,6 +142,32 @@
         max-height: 15rem;
         object-fit: cover;
         padding: 8px;
+    }
+
+    hr.footer-hr {
+        height: 12px;
+        background-color: var(--divider-color);
+    }
+    footer {
+        place-items: center;
+    }
+    footer ul {
+        display: flex;
+        margin: auto;
+    }
+    footer ul.footer-container {
+        margin: 10px 5px;
+    }
+    footer ul li {
+        list-style: none;
+        margin: 2px 8px;
+        align-self: center;
+    }
+    footer li img.logo-img {
+        width: 40px;
+    }
+    footer span{
+        margin-bottom: 5px;
     }
 
     /*.container {

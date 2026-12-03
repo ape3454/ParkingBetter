@@ -1,0 +1,401 @@
+id,name,street,suburb,city,company,company_id,capacity,private
+1,,8 Maryland Drive,Anderson,Goundi,,1,1122,false
+2,Rangiroa Carpark,928 Dorton Hill,,Logroño,,1,1947,true
+3,,07 Kinsman Place,Sigiriya,Dasht-e Lati,Marks Inc,1,640,true
+4,Bimin Carpark,0 Morningstar Terrace,,Lyalichi,,1,125,false
+5,Kilwa Carpark,189 Homewood Crossing,Kilwa,Lidzbark,Gislason-Hoppe,1,2215,true
+6,,5336 Hintze Hill,Oak Harbor,Baiqiao,"Mertz, Will and Ernser",1,1619,true
+7,Taguatinga Carpark,070 Bayside Park,Taguatinga,Zhiqu,Casper and Sons,1,455,false
+8,Jamnagar Carpark,37302 Montana Lane,Jamnagar,Aromashevo,,1,1507,false
+9,São Joaquim da Barra Carpark,3691 Ruskin Trail,São Joaquim Da Barra,Sidomulyo,,1,1763,false
+10,Preah Vinhear Carpark,21278 Arkansas Place,Tbeng Meanchey,Jiuting,,1,2130,true
+11,Bekily Carpark,883 John Wall Terrace,Bekily,Duma,Kunze-Cassin,1,894,true
+12,Mouilla Ville Carpark,70 Autumn Leaf Terrace,Mouila,Koszarawa,,1,1135,true
+13,Khanty Mansiysk Carpark,98 Mosinee Crossing,Khanty-Mansiysk,Osapsio,,1,1855,false
+14,Grand Coulee Dam Carpark,41 Merchant Lane,Electric City,Dadap,,1,1093,true
+15,Juína Carpark,6 Ludington Drive,Juína,Pingshi,,1,929,true
+16,Mingan Carpark,4 Quincy Avenue,Mingan,Tugulym,,1,2004,true
+17,Adampur Carpark,43 Sommers Circle,Adampur,Ugep,,1,1957,false
+18,Ängelholm-Helsingborg Carpark,2 Sunfield Alley,Ängelholm,Zheleznogorsk,Streich LLC,1,756,true
+19,Eagle River Union Carpark,4149 Swallow Place,Eagle River,Kyustendil,,1,883,false
+20,Cheraw Municipal Carpark/Lynch Bellinger Field,508 Dawn Point,Cheraw,Montpellier,,1,1832,true
+21,Alowe Carpark,262 Riverside Lane,Wonga Wongué Presidential Reserve,Aleg,,1,1941,true
+22,Bearskin Lake Carpark,1415 Little Fleur Road,Bearskin Lake,Waihibar,,1,2139,true
+23,,0238 Hayes Lane,Kirkuk,Santa Barbara,,1,499,true
+24,Flagstaff Pulliam Carpark,9 Clarendon Road,Flagstaff,Mardakyany,,1,1357,false
+25,Ebadon Carpark,0 Meadow Vale Place,Ebadon Island,Toshbuloq,,1,230,false
+26,Dutchess County Carpark,4582 Mallory Court,Poughkeepsie,Issy-les-Moulineaux,,1,1271,true
+27,Mejit Atoll Carpark,53 Beilfuss Drive,Mejit Atoll,Santiago del Torno,,1,1227,true
+28,La Grande/Union County Carpark,651 Nobel Crossing,La Grande,Lužani,,1,1784,false
+29,Guna Carpark,6 Wayridge Place,,Chahār Burj,"Okuneva, Swaniawski and Wisozk",1,622,true
+30,Sault Ste Marie Carpark,6422 Hollow Ridge Point,Sault Ste Marie,Menara,"Ziemann, Witting and Legros",1,201,false
+31,,1 Beilfuss Point,Wilmington,Iyo,,1,1396,true
+32,Pierre Van Ryneveld Carpark,7 Blue Bill Park Circle,Upington,Hebei,Bauch LLC,1,1504,false
+33,San Gabriel Valley Carpark,5 Larry Center,El Monte,Bang Mun Nak,Shanahan-Trantow,1,2451,true
+34,Cazombo Carpark,97 Annamark Pass,Cazombo,Motegi,Koch and Sons,1,2403,true
+35,Gibraltar Carpark,5 Forest Park,Gibraltar,Ulster Spring,,1,2158,true
+36,,6967 Green Crossing,San Antonio,Housuo,,1,1733,true
+37,Santa Paula Carpark,743 Cody Parkway,Santa Paula,Orlândia,,1,1353,true
+38,Ostrava Leos Janáček Carpark,7 Bartillon Road,Ostrava,Kula,"Goodwin, Effertz and Effertz",1,700,true
+39,Cafunfo Carpark,65835 Banding Circle,Cafunfo,Parse,Hahn Group,1,2222,true
+40,Fillmore Municipal Carpark,875 Alpine Road,Fillmore,Rentian,,1,630,true
+41,Rae Lakes Carpark,6764 Meadow Vale Trail,Gamètì,Breda,Cartwright LLC,1,1078,false
+42,Khoram Abad Carpark,1956 Cardinal Street,,Velké Pavlovice,,1,2153,false
+43,King Salmon Carpark,04183 Kropf Way,King Salmon,Pantenan,"Trantow, Hagenes and Conn",1,685,false
+44,Abu Dhabi International Carpark,42960 Mesta Drive,Abu Dhabi,Lentisqueira,,1,308,false
+45,Rouyn Noranda Carpark,290 Waxwing Lane,Rouyn-Noranda,Beijiang,,1,278,false
+46,Waco Kungo Carpark,814 Orin Drive,Waco Kungo,Sergio Osmeña Sr,,1,536,false
+47,Gabès Matmata International Carpark,2118 Tennyson Place,Gabès,Grand Rapids,,1,449,true
+48,Wiseman Carpark,89067 Drewry Plaza,Wiseman,Basak,,1,2423,true
+49,Bolzano Carpark,2188 Drewry Place,Bolzano,Bile,Bogisich and Sons,1,1016,false
+50,West Bend Municipal Carpark,822 Thompson Alley,West Bend,Goryachevodskiy,Ullrich-Nitzsche,1,1808,false
+51,Galesburg Municipal Carpark,18 Oak Plaza,Galesburg,Limon,"Kshlerin, Hyatt and Kulas",1,80,false
+52,Serui Carpark,74521 Toban Pass,Serui-Japen Island,Carrascal,,1,433,false
+53,Kitale Carpark,0 Veith Trail,Kitale,Boulder,,1,2495,true
+54,Luiza Carpark,36 Hermina Alley,Luiza,Guozhai,"Rowe, Terry and Strosin",1,2444,true
+55,Northeast Iowa Regional Carpark,37800 Clarendon Avenue,Charles City,Npongge,,1,1536,false
+56,Lake Murray Carpark,2111 American Ash Lane,Lake Murray,Lianhe,,1,1833,false
+57,Bob Hope Carpark,5797 Twin Pines Alley,Burbank,Albardón,,1,1572,false
+58,Huehuetenango Carpark,990 Debra Plaza,Huehuetenango,Salamnunggal,,1,1447,false
+59,Fort Yukon Carpark,674 Oriole Center,Fort Yukon,Suru,,1,1088,false
+60,Tours-Val-de-Loire Carpark,61052 Little Fleur Plaza,Tours/Val de Loire (Loire Valley),Kolobovo,,1,1764,true
+61,Bandeirantes Carpark,0173 Memorial Lane,Bandeirantes,Baleal,,1,1870,true
+62,Gustaf III Carpark,3 Duke Terrace,Gustavia,Korczew,,1,2018,true
+63,Dilasag Carpark,01968 Bashford Pass,Dilasag,Kobilje,McDermott Inc,1,1194,false
+64,Lake Rudolf Carpark,9 Bellgrove Avenue,Lake Rudolf,Pendembu,,1,862,true
+65,Sandringham Carpark,74496 Anhalt Street,Sandringham Station,Khuzhir,,1,352,true
+66,La Désirade Carpark,635 Esker Terrace,Grande Anse,Göteborg,,1,2495,true
+67,Ruse Carpark,19246 Union Street,Ruse,Göteborg,"Windler, Bayer and Wilderman",1,261,true
+68,Feijó Carpark,94 Jenna Junction,Feijó,Malgobek,Yundt Group,1,2044,false
+69,Olomouc-Neředín Carpark,0231 Rowland Lane,Olomouc,Barrī ash Sharqī,Kihn-Johns,1,1775,false
+70,Kilwa Masoko Carpark,206 Towne Alley,Kilwa Masoko,Kunsan,,1,1153,false
+71,Sierra Blanca Regional Carpark,264 Arkansas Point,Ruidoso,Kijang,,1,431,false
+72,El Loa Carpark,45 American Ash Junction,Calama,Toledo,,1,406,true
+73,Pine Ridge Carpark,6961 Declaration Trail,Pine Ridge,Liangshan,,1,1305,false
+74,,106 Anderson Drive,Lossiemouth,Sioguí Abajo,,1,835,false
+75,Coffs Harbour Carpark,787 Sullivan Park,Coffs Harbour,Asunción,,1,768,false
+76,,198 Graceland Pass,San Rafael,Balong,,1,427,true
+77,,6 Northport Trail,Lazy Bay,Malata,,1,122,false
+78,Fredericton Carpark,3 Dottie Parkway,Fredericton,Napel,,1,1814,true
+79,,7772 Lakewood Gardens Pass,Kasikasima,Kaleybar,,1,1455,true
+80,Mekele Carpark,27376 Lotheville Plaza,,Orange,"Tremblay, Ward and Schamberger",1,2447,false
+81,Zhoushan Carpark,9104 Boyd Park,Zhoushan,Borlänge,,1,461,true
+82,Carauari Carpark,8 Anhalt Court,Carauari,Raša,Gusikowski-Little,1,1524,true
+83,,49987 Morningstar Terrace,Camden,Castellon De La Plana/Castello De La Pla,,1,1465,true
+84,Nadi International Carpark,63631 Eggendart Plaza,Nadi,Bolembre,,1,655,false
+85,Moises Benzaquen Rengifo Carpark,9 Aberg Circle,Yurimaguas,Tours,Ernser LLC,1,110,true
+86,Nzérékoré Carpark,59989 Debs Drive,Nzérékoré,Gradec,,1,1111,false
+87,Francisco B. Reyes Carpark,46 Miller Trail,Coron,Irshava,,1,556,false
+88,Wuhan Tianhe International Carpark,44088 Gina Plaza,Wuhan,Vyaz’ma,,1,1696,true
+89,Sangir Carpark,03257 Clyde Gallagher Parkway,Sangir-Simbawa Island,Porsgrunn,,1,191,true
+90,Skukuza Carpark,05 Crest Line Way,Skukuza,Sokolov,,1,295,false
+91,Persian Gulf International Carpark,1005 Glendale Way,Asalouyeh,Xinji,,1,2154,false
+92,Zabrat Carpark,88 Oak Crossing,Baku,Uluale,"Kutch, Cremin and Abbott",1,1614,false
+93,London Luton Carpark,0661 Old Gate Alley,London,Padas,,1,608,true
+94,Brigadeiro Cabral Carpark,637 Carpenter Road,Divinópolis,Carriedo,,1,856,true
+95,Eastland Municipal Carpark,5799 Homewood Place,Eastland,Nan,,1,2474,false
+96,,27 Monterey Plaza,Sheghnan,Akunk’,,1,2217,false
+97,,0645 Barnett Parkway,Whale Pass,Tiglauigan,,1,2083,true
+98,Thargomindah Carpark,19 Melody Pass,,Hammam Sousse,,1,1549,false
+99,Paradise Island Carpark,80 Continental Parkway,Santa Carolina,Sviadnov,,1,2454,true
+100,Beica Carpark,19 Mayer Street,Beica,Yangcun,"Heaney, Jerde and Yost",1,2087,true
+101,Viracopos International Carpark,33666 Oak Alley,Campinas,Tangshan,,1,1411,false
+102,Noosa Carpark,721 Thackeray Street,,Karlstad,,1,232,false
+103,Waterloo Regional Carpark,2 Vahlen Circle,Waterloo,Hedi,,1,1807,false
+104,Huizhou Carpark,93 Bonner Crossing,Huizhou,Petaling Jaya,,1,1482,true
+105,Cross Lake (Charlie Sinclair Memorial) Carpark,267 Morning Road,Cross Lake,Andkhōy,,1,358,true
+106,Laurie River Carpark,0670 Little Fleur Hill,Laurie River,Al Qārah,,1,1219,true
+107,Deauville-Saint-Gatien Carpark,494 Canary Pass,Deauville,Cukalat,,1,2258,true
+108,Chifeng Carpark,83 Summit Junction,Chifeng,Fushan,,1,552,false
+109,Bangui M'Poko International Carpark,49 Doe Crossing Court,Bangui,Rudka,,1,1311,false
+110,Romeu Zema Carpark,88424 Glacier Hill Place,Araxá,Tongyu,,1,360,false
+111,Purdue University Carpark,95319 Holy Cross Park,Lafayette,Yilongyong,Mills-Weimann,1,2036,false
+112,Salerno Costa d'Amalfi Carpark,869 Crowley Avenue,Salerno,Dongshi,,1,107,false
+113,Dominique Edward Osok Carpark,1917 Maryland Place,Sorong-Papua Island,Herrljunga,,1,1686,true
+114,Arak Carpark,9097 Marquette Terrace,Araak,Bąków,,1,411,false
+115,Bost Carpark,2919 Green Way,Bost,Mariinsk,Block and Sons,1,900,true
+116,Malalaua Carpark,20956 Hanover Pass,Malalaua,Matagbak,,1,1461,false
+117,Pocheon G 217 Carpark,23 Pankratz Road,Pocheon,Göteborg,,1,443,true
+118,Luleå Carpark,5 Golden Leaf Pass,Luleå,Tiztoutine,,1,664,false
+119,Conklin (Leismer) Carpark,44318 Hoard Circle,Conklin,Trat,Weissnat and Sons,1,253,true
+120,Cumaná (Antonio José de Sucre) Carpark,27 Hazelcrest Avenue,,Hongxi,"Satterfield, Lebsack and Mueller",1,485,true
+121,Berezovo Carpark,8038 Sugar Road,,Sanshan,,1,897,false
+122,Calais-Dunkerque Carpark,18 Fairfield Place,Calais/Dunkerque,Iqaluit,,1,2282,true
+123,Letterkenny Carpark,4 Warner Avenue,Letterkenny,Franco da Rocha,"Baumbach, Gerhold and Sipes",1,1018,false
+124,Qayyarah West Carpark,12693 Sutherland Parkway,Qayyarah,Rio Bonito,Osinski-Aufderhar,1,1769,false
+125,Bogande Carpark,8890 Golf Trail,Bogande,Banjar Bengkelgede,,1,1791,true
+126,Ine Carpark,7722 Springs Crossing,Arno Atoll,San Isidro,,1,1494,false
+127,Chico Municipal Carpark,69298 Blaine Drive,Chico,Fougamou,Mann Inc,1,1261,false
+128,,26 Browning Terrace,Sigiriya,Hanyū,"Schulist, Sanford and Lebsack",1,1804,true
+129,Lleida-Alguaire Carpark,3492 Melby Avenue,Lleida,Achiras,Schiller-Thiel,1,63,false
+130,,98 Waywood Drive,Fort Polk,Gēdo,,1,1935,true
+131,Sa Pran Nak Carpark,9 Stone Corner Park,,Kumamoto,,1,316,false
+132,Errol Carpark,0846 Vernon Street,Errol,Alah Sāy,,1,1792,true
+133,Tingwon Carpark,45434 Kings Park,Tingwon Island,Antipolo,,1,1216,true
+134,Costa Esmeralda Carpark,84546 Dovetail Junction,Tola,Chía,,1,1966,false
+135,Aribinda Carpark,2 Luster Court,Aribinda,Mitrofanovka,Blick LLC,1,1910,true
+136,Durham Tees Valley Carpark,98 Westerfield Park,Durham,Makur,,1,2308,true
+137,Rukum Chaurjahari Carpark,180 Nelson Point,Rukumkot,Huangbei,Tromp and Sons,1,1427,false
+138,Juan Casiano Carpark,44900 Iowa Lane,Guapi,Tambir,,1,2286,true
+139,Long Seridan Carpark,7 Pankratz Point,Long Seridan,Tonghong,,1,154,false
+140,Daytona Beach International Carpark,13 Rowland Center,Daytona Beach,Duszniki-Zdrój,,1,1030,true
+141,Porto dos Gaúchos Carpark,9586 Cordelia Terrace,Porto Dos Gaúchos,Liljendal,,1,1748,false
+142,La Crosse Municipal Carpark,47 Garrison Place,La Crosse,Kouloúra,Dickinson Group,1,650,false
+143,Sequim Valley Carpark,26 4th Alley,Sequim,Zigong,Schamberger LLC,1,1143,true
+144,Melinda Carpark,82 Anniversary Terrace,Melinda,Vyazniki,Hansen-Hickle,1,1538,true
+145,Lomé-Tokoin Carpark,0 Union Circle,Lomé,Karangnongko,,1,982,true
+146,Fuyang Xiguan Carpark,5 Hauk Park,Fuyang,Kaputian,,1,1965,true
+147,El Dorado International Carpark,996 Donald Junction,Bogota,Stockholm,Jaskolski-Jenkins,1,127,true
+148,Worcester Regional Carpark,2454 Scoville Lane,Worcester,Nine,,1,302,false
+149,,08459 Commercial Hill,Calverton,Pulian,,1,979,true
+150,Vitória da Conquista Carpark,66 Birchwood Center,Vitória Da Conquista,Zhaobei,Kunze and Sons,1,1613,true
+151,,42881 Dawn Terrace,Serui-Japen Island,Sapele,Streich-Wilderman,1,592,true
+152,Kirundo Carpark,24 Waxwing Circle,Kirundo,Hương Sơn,,1,1804,false
+153,Leopoldina Carpark,43 Lakewood Avenue,Leopoldina,Verkhniy Baskunchak,"Konopelski, Price and Ankunding",1,680,false
+154,Fairmont Hot Springs Carpark,0514 Esker Parkway,Fairmont Hot Springs,Kāmyārān,Crooks-Steuber,1,1410,false
+155,Kuqa Carpark,92160 Reindahl Terrace,Kuqa,Pleven,Cummerata Inc,1,2218,true
+156,Mohéli Bandar Es Eslam Carpark,0 Dovetail Lane,,Bamnet Narong,,1,2364,false
+157,Balgo Hill Carpark,7 Bunting Pass,Balgo,Hal’shany,,1,1272,true
+158,Trepell Carpark,60 Fair Oaks Park,Trepell,Zhenping Chengguanzhen,,1,2332,true
+159,Rockhampton Carpark,28 Duke Avenue,Rockhampton,Tegalgede,,1,2318,false
+160,Cobar Carpark,4486 Farwell Circle,,Rāmhormoz,,1,1053,false
+161,,0658 Eagan Hill,Trenton,Wangren,,1,2461,true
+162,Băneasa International Carpark,411 Sunbrook Crossing,Bucharest,Lishu,,1,932,true
+163,Verkhnevilyuisk Carpark,2268 Gulseth Pass,Verkhnevilyuisk,Padre Bernardo,,1,1193,false
+164,Niquelândia Carpark,949 Maple Crossing,Niquelândia,Stuttgart,Heaney and Sons,1,1238,false
+165,La Tontouta International Carpark,0492 Anniversary Park,Nouméa,Zhangdiyingzi,,1,1335,false
+166,La Grande-4 Carpark,521 Boyd Alley,La Grande-4,Wanmu,,1,1883,true
+167,Fort Nelson Carpark,334 Reinke Avenue,Fort Nelson,Ōmamachō-ōmama,,1,1199,true
+168,Rio Grande Carpark,543 Carey Hill,Rio Grande,Cipicung,,1,1914,true
+169,Hasanuddin International Carpark,09947 Macpherson Court,Ujung Pandang-Celebes Island,Corumbá,,1,2300,true
+170,El Avellano Carpark,8 Talmadge Court,Frutillar,Flores da Cunha,Moen-Bins,1,719,true
+171,Lancang Jingmai Carpark,67259 Havey Hill,Lancang Lahu Autonomous County,Verkhovyna,,1,1275,true
+172,Mackay Carpark,957 Esker Way,Mackay,Bilhó,"Rosenbaum, Sporer and Krajcik",1,2392,false
+173,Fazenda Palmital Carpark,1614 Waubesa Junction,Morro Agudo,Cha’anpu,,1,284,false
+174,Eirunepé Carpark,21705 Forster Park,Eirunepé,Mosta,,1,725,true
+175,Barnaul Carpark,69 Crownhardt Hill,Barnaul,Los Angeles,,1,98,true
+176,Achmad Yani Carpark,237 Chinook Trail,Semarang-Java Island,Fengyang,,1,1302,false
+177,Libertador Gral D Jose De San Martin Carpark,879 Acker Point,Posadas,Aktau,,1,600,false
+178,Sevilla Carpark,5252 Trailsway Court,Sevilla,Sindangsuka,,1,1130,true
+179,Cooma Snowy Mountains Carpark,6629 Marcy Drive,Cooma,Jincang,,1,1689,true
+180,Monkey Bay Carpark,23 Golf Course Lane,Monkey Bay,El Cobre,,1,1073,false
+181,Porto Amboim Carpark,741 Division Crossing,Port Amboim,Xingfu,Hirthe Inc,1,1573,false
+182,Dawson Creek Carpark,44 Summit Court,Dawson Creek,Białogard,Cronin-Ferry,1,1079,false
+183,Austin Municipal Carpark,1861 Sutteridge Parkway,Austin,Telde,,1,1190,true
+184,Fernando Luis Ribas Dominicci Carpark,80920 Reindahl Plaza,San Juan,Tabatinga,,1,707,true
+185,Habi Carpark,96114 Packers Point,Habi,Hoxtolgay,Emard-Kihn,1,1446,true
+186,Bomar Field Shelbyville Municipal Carpark,99 Mockingbird Street,Shelbyville,Vrbovec,,1,1241,true
+187,Novo Aripuanã Carpark,01 Utah Pass,Novo Aripuanã,Nkwerre,,1,492,true
+188,Tongren Fenghuang Carpark,0 Cordelia Park,,Kohtla-Järve,Kiehn-VonRueden,1,99,false
+189,Roti Carpark,4 Kinsman Crossing,Roti-Rote Island,Pôrto Barra do Ivinheima,,1,382,false
+190,Balmaceda Carpark,96106 Carberry Park,Balmaceda,Longueuil,Goodwin-Mertz,1,1251,false
+191,Provincetown Municipal Carpark,2 Ruskin Point,Provincetown,Sacramento,"Beatty, Cremin and Sporer",1,2145,false
+192,Boma Carpark,0 Evergreen Trail,Boma,Junín,Walter Group,1,1699,false
+193,Hazyview Carpark,798 Utah Place,Hazyview,Boroko,Marvin and Sons,1,1816,true
+194,,426 Anniversary Hill,Dornoch,Longyearbyen,,1,1517,true
+195,Fazenda Constância Carpark,8336 Carpenter Road,Altair,Wilmington,Wisoky-Carter,1,1164,true
+196,,03094 Fordem Trail,Lovelock,Yangxipu,,1,1221,true
+197,,156 Springs Trail,Calais/Dunkerque,Purwosari,,1,676,true
+198,Calicut International Carpark,64169 Green Ridge Alley,Calicut,Camrose,,1,1627,true
+199,Watertown International Carpark,343 Northland Terrace,Watertown,Stockholm,,1,1700,true
+200,Mehrabad International Carpark,899 Grasskamp Lane,Tehran,Dobra,,1,1853,false
+201,Carnarvon Carpark,76 Westerfield Way,Carnarvon,Qinggang,,1,1138,true
+202,Gaoua Carpark,30827 Prairie Rose Drive,Gaoua,Hisings Kärra,,1,2045,true
+203,Bawean Carpark,97459 Duke Point,Bawean,Porto de Mós,,1,1433,true
+204,,0 Blue Bill Park Crossing,Ayapel,Kipit,,1,1931,true
+205,,76 Corben Road,Lafayette,Lysekil,,1,907,true
+206,Newport News Williamsburg International Carpark,10 Declaration Junction,Newport News,Placencia,,1,248,false
+207,Mount Hagen Kagamuga Carpark,25 Kinsman Alley,Mount Hagen,Korba,Stehr Group,1,1165,false
+208,King Shaka International Carpark,43 Hooker Drive,Durban,Shibganj,,1,999,true
+209,Burgas Carpark,561 Becker Lane,Burgas,Ke’erlun,,1,2200,true
+210,San Ignacio de Moxos Carpark,63 Del Sol Avenue,San Ignacio de Moxos,Chengfeng,,1,980,false
+211,San Nicolas De Bari Carpark,464 Summerview Place,San Nicolás,Sukmoilang,,1,2472,false
+212,Kurgan Carpark,51957 North Junction,Kurgan,Changqi,,1,456,false
+213,Marechal Cunha Machado International Carpark,1433 Shelley Parkway,São Luís,Kiikala,,1,1222,false
+214,Koroba Carpark,3770 Sherman Hill,Koroba,Lashma,,1,238,false
+215,Billy Mitchell Carpark,7 Shopko Alley,Hatteras,Tupsan,,1,2399,false
+216,,31 Londonderry Court,Washington,Göteborg,,1,556,true
+217,Fakahina Carpark,854 Scott Junction,Fakahina,Karanglincak,,1,2002,true
+218,,3 Goodland Crossing,Wonga Wongué Presidential Reserve,Wuku,,1,2222,false
+219,,8 Elmside Drive,Santa Carolina,Belovodskoye,,1,578,false
+220,Basrah International Carpark,31 Melby Trail,Basrah,Belo,,1,1598,false
+221,Ljubljana Jože Pučnik Carpark,5762 Barnett Junction,Ljubljana,Luocun,,1,1723,false
+222,Brigadeiro Lysias Rodrigues Carpark,1049 Montana Hill,Palmas,Nogueira do Cravo,,1,542,false
+223,Antonio Maceo International Carpark,852 Green Ridge Junction,Santiago,Urpay,,1,2366,false
+224,,6802 Jana Point,Greenfield,Bollnäs,"McDermott, Bogisich and Waelchi",1,587,true
+225,Iaciara Carpark,14 Merchant Plaza,Iaciara,Sexiong,"Heller, Johnson and Schumm",1,1511,false
+226,Jorge Chávez International Carpark,7 La Follette Way,Lima,Criuleni,,1,899,false
+227,Southampton Carpark,6 Northview Park,Southampton,Daijiaba,,1,154,true
+228,Atqasuk Edward Burnell Sr Memorial Carpark,16 Sherman Way,Atqasuk,Urpay,"Feeney, Schuppe and Stracke",1,1457,true
+229,Forestville Carpark,92990 John Wall Street,Forestville,Lubniewice,,1,1789,true
+230,Poum Carpark,92 Iowa Park,Poum,Muyi,Gerlach Inc,1,1339,false
+231,Perth International Carpark,59 Monterey Road,Perth,Beirut,,1,358,true
+232,,3437 Corry Park,Valdosta,Katrineholm,Bashirian and Sons,1,1752,true
+233,Kolda North Carpark,82015 Pine View Center,Kolda,Verkhnyaya Tura,,1,579,false
+234,Mt. Fuji Shizuoka Carpark,9475 Manley Hill,Makinohara / Shimada,Olenegorsk,,1,1470,true
+235,Bettles Carpark,38866 Monument Alley,Bettles,Franco da Rocha,,1,1260,false
+236,Babo Carpark,179 School Pass,Babo-Papua Island,Boto,,1,2481,true
+237,Inyati Carpark,36870 Tony Avenue,Inyati,Sabana Grande de Boyá,,1,2365,false
+238,Yuruf Carpark,59 Morning Point,Amgotro,Dutsin Ma,,1,376,false
+239,Sertanópolis Carpark,8 Maple Wood Park,Sertanópolis,Sacramento,,1,482,true
+240,Malekolon Carpark,3 Gulseth Road,Babase Island,Dakingari,,1,58,true
+241,Arviat Carpark,22 Graceland Road,Arviat,Passagem,Feeney Inc,1,1222,false
+242,Yariguíes Carpark,7560 Eagan Circle,Barrancabermeja,Umm Kaddadah,,1,1556,true
+243,Syktyvkar Carpark,2 Forest Plaza,Syktyvkar,Bahui,,1,193,true
+244,Kawito Carpark,801 Alpine Alley,Kawito,Banyuurip,Windler LLC,1,925,false
+245,Defiance Memorial Carpark,5538 Annamark Junction,Defiance,Carlos Casares,Koelpin Inc,1,1943,true
+246,Monte Carmelo Carpark,10 Emmet Lane,Monte Carmelo,Conde,,1,858,false
+247,Toulon-Hyères Carpark,062 Bellgrove Circle,Toulon/Hyères/Le Palyvestre,Kinmparana,,1,2101,false
+248,Mount Washington Regional Carpark,3931 Prentice Crossing,Whitefield,Cruz Alta,Rohan Inc,1,2308,true
+249,,7 Jenifer Crossing,Roanoke,Aliaga,,1,506,true
+250,Hoonah Carpark,14806 Esker Circle,Hoonah,Chashnikovo,,1,531,true
+251,Zvartnots International Carpark,0 Beilfuss Plaza,Yerevan,Kuanfeu,,1,872,true
+252,Chinchilla Carpark,7 Mariners Cove Place,,Vrtojba,Schumm LLC,1,1346,false
+253,Nushki Carpark,35962 Hooker Plaza,Nushki,São Paulo,"Bailey, Ortiz and Turcotte",1,879,true
+254,Seldovia Carpark,70427 Cardinal Pass,Seldovia,Mirões,,1,2125,false
+255,Komsomolsk-on-Amur Carpark,778 Welch Drive,Komsomolsk-on-Amur,Al ‘Udayn,"Romaguera, Stamm and Vandervort",1,1855,false
+256,Wendover Carpark,4 Pleasure Terrace,Wendover,Camatagua,Larson-Lowe,1,331,true
+257,Nanyang Jiangying Carpark,70085 Northfield Drive,Nanyang,Sorinomo,,1,976,true
+258,,2 Evergreen Junction,Fort Benning(Columbus),Zgłobień,Daugherty-Kohler,1,912,false
+259,Tabatinga Carpark,7461 Gateway Junction,Tabatinga,Rio das Pedras,,1,2397,true
+260,Kualanamu International Carpark,0 Atwood Crossing,,Longsheng,,1,2340,true
+261,Union Island International Carpark,8 Old Gate Plaza,Union Island,Obsza,,1,112,false
+262,Greenville Carpark,9672 Farwell Plaza,Greenville,Quinta do Anjo,,1,795,false
+263,Morrisville Stowe State Carpark,5206 Burrows Drive,Morrisville,Bébédja,,1,2039,true
+264,,0 Lake View Terrace,Lake Murray,Ábrego,,1,1379,false
+265,Mersing Carpark,755 Caliangt Street,Mersing,Babantar,,1,1540,true
+266,Lawrenceville Vincennes International Carpark,21 Vidon Way,Lawrenceville,Pyhäjoki,"Nitzsche, Moore and Feil",1,892,true
+267,,9 Delaware Drive,Carnarvon,Olbramovice,,1,1596,false
+268,Lady Franklin Point Carpark,2863 Buell Park,,Zhuoshui,,1,1766,false
+269,D. Casimiro Szlapelis Carpark,440 Welch Lane,Alto Rio Senguerr,Anliang,,1,1450,false
+270,Tho Xuan Carpark,126 Continental Pass,Thanh Hóa,Keli,,1,2274,true
+271,Middle Caicos Carpark,985 Eggendart Trail,Middle Caicos,Pueblo,,1,1258,false
+272,Buraimi Carpark,74434 Lotheville Lane,Buraimi,Nakano,,1,2225,true
+273,Cañal Bajo Carlos - Hott Siebert Carpark,23721 8th Trail,Osorno,La Ligua,Lubowitz-O'Conner,1,1255,true
+274,,660 Prairie Rose Place,Sigonella (CT),Cennan,Kuvalis-Blick,1,279,true
+275,Sayaboury Carpark,5088 Lakeland Hill,Sainyabuli,Sumberpitu,Lakin-Douglas,1,2139,false
+276,Manakara Carpark,14 Forster Pass,,Savran’,,1,1056,true
+277,Tucumcari Municipal Carpark,08415 Dixon Drive,Tucumcari,Urukh,,1,634,false
+278,Fort Madison Municipal Carpark,6589 Gulseth Road,Fort Madison,Sabanalarga,,1,2188,true
+279,Herat Carpark,3302 Eastwood Crossing,,Salvacion,,1,503,false
+280,Skiathos Island National Carpark,5706 Banding Pass,Skiathos,Chulakivka,,1,2229,true
+281,Seattle Tacoma International Carpark,6 Hollow Ridge Point,Seattle,Sabon Gari-Nangere,Monahan LLC,1,1937,true
+282,,41 Killdeer Place,Kitale,Trostyanets’,,1,430,true
+283,Koro Island Carpark,21 Clove Pass,Koro Island,Horizonte,,1,170,true
+284,Achinsk Carpark,55 American Ash Junction,Achinsk,Pindorama,"Quigley, Keebler and Hammes",1,160,true
+285,Debrecen International Carpark,02 Algoma Pass,Debrecen,Gouménissa,,1,660,false
+286,Samana El Portillo Carpark,463 Charing Cross Court,Samana,Lappajärvi,,1,811,true
+287,,3026 Pennsylvania Circle,Sainyabuli,Dumlan,,1,2209,true
+288,Dios Carpark,5034 Scott Point,Dios,Hetian,,1,2403,true
+289,,4121 Park Meadow Parkway,San Pedro,Ust’-Abakan,,1,746,true
+290,Çanakkale Carpark,9 Huxley Junction,Çanakkale,Borås,,1,371,false
+291,Watson Lake Carpark,71966 Cottonwood Terrace,Watson Lake,Remas,,1,2032,true
+292,Casigua El Cubo Carpark,33 Ludington Crossing,Casigua El Cubo,Trawniki,,1,1349,true
+293,Bologna Guglielmo Marconi Carpark,91 Eastlawn Court,Bologna,Chruszczobród,"Hodkiewicz, Schowalter and Bernhard",1,55,false
+294,Omak Carpark,9732 Tomscot Terrace,Omak,Bendilmuning,,1,392,true
+295,Nowata Carpark,2079 Michigan Alley,Nowata,Verba,,1,1111,false
+296,Masset Carpark,884 Spaight Way,Masset,Gurgurnica,Collier Inc,1,89,true
+297,West Sale Carpark,59 Farmco Road,Sale,Antas,,1,2032,false
+298,Kalymnos Carpark,329 Sundown Alley,Kalymnos Island,Tucuruí,,1,1206,false
+299,Gambell Carpark,033 Namekagon Plaza,Gambell,Ginowan,Thiel-Veum,1,1826,false
+300,Taroom Carpark,10 Blackbird Junction,,Bolaoit,,1,2310,false
+301,Moulay Ali Cherif Carpark,11151 Becker Junction,Errachidia,Cartagena,,1,1278,false
+302,,7597 Kennedy Court,Rockhampton,Caruaru,"Moen, Rohan and Leuschke",1,963,false
+303,Nipa Carpark,392 Anthes Junction,Nipa,Vyksa,,1,1883,true
+304,Caloundra Carpark,4 Nevada Crossing,,Baidoa,,1,816,false
+305,Saúl Carpark,02685 Swallow Junction,Saúl,Khlong Toei,"Daniel, Hettinger and Wunsch",1,80,false
+306,"Vardø Carpark, Svartnes",23 Kedzie Hill,Vardø,Aquiraz,,1,856,false
+307,Dresden Carpark,3 Upham Plaza,Dresden,Lame,Schmitt and Sons,1,1085,true
+308,Fatmawati Soekarno Carpark,22558 Carey Pass,Bengkulu-Sumatra Island,Alençon,,1,2347,true
+309,Palo Alto Carpark of Santa Clara County,2831 Schlimgen Plaza,Palo Alto,Yunga,"Schaefer, Wilderman and Homenick",1,2420,true
+310,Kamphaeng Saen Carpark,408 Pond Terrace,Nakhon Pathom,Sargatskoye,Mayert-Macejkovic,1,1278,false
+311,Haivaro Carpark,72 Raven Street,Haivaro,Dois Vizinhos,,1,281,false
+312,Staroselye Carpark,633 Stone Corner Avenue,Rybinsk,Remas,Gibson-O'Conner,1,164,false
+313,Powell Municipal Carpark,81 Summer Ridge Circle,Powell,Rio de Janeiro,,1,1886,true
+314,Bazhong Enyang Carpark,26162 Barnett Alley,Bazhong,Santa Cruz de Barahona,,1,283,true
+315,Nadym Carpark,8911 Emmet Circle,Nadym,Dikirnis,Von Inc,1,376,true
+316,El Porvenir Carpark,01 Sundown Junction,El Porvenir,Douliu,,1,753,true
+317,Khovd Carpark,37604 Atwood Place,Khovd,Tobol,,1,1106,true
+318,Satna Carpark,420 Hayes Way,,Donji Vakuf,,1,1642,false
+319,,27086 Clemons Road,Coningsby,Chlewiska,,1,2175,false
+320,,24375 Eagle Crest Trail,Orléans/Bricy,Donim,,1,1330,false
+321,Wiley Post Carpark,999 Brown Park,Oklahoma City,Janagdong,,1,1506,false
+322,Çıldır Carpark,884 Troy Road,Aydın,Huangcun,"Turcotte, Carter and Langosh",1,2464,true
+323,,1886 Monica Road,Holdrege,Shenshu,,1,1599,false
+324,Mangalore International Carpark,855 Fieldstone Junction,Mangalore,Trzebiatów,,1,1957,true
+325,Attopeu Carpark,6 Del Sol Road,Attopeu,Ruzhany,,1,1755,true
+326,Milyakburra Carpark,605 Anzinger Way,Bickerton Island,Kut Rang,,1,813,true
+327,Katanning Carpark,9201 Rusk Crossing,,Timmins,"Langworth, Barton and Tillman",1,2206,false
+328,Herrera Carpark,33151 Menomonie Crossing,Campiña,Brdów,Rippin Inc,1,609,true
+329,Homer Carpark,3 Roth Court,Homer,Tuofeng,,1,2421,false
+330,Santa Rosa Carpark,1 Merrick Junction,Santa Rosa,Beilun,,1,1955,false
+331,Tefé Carpark,929 Ridgeway Pass,Tefé,Staré Město,,1,1008,false
+332,São Sepé Carpark,854 Carey Alley,São Sepé,Ube,,1,112,false
+333,Pincher Creek Carpark,6867 Crownhardt Road,Pincher Creek,Golubinci,,1,471,true
+334,Victoria Regional Carpark,2120 Melby Pass,Victoria,Zhouzai,,1,1465,false
+335,Buffalo Narrows Carpark,52171 Upham Pass,Buffalo Narrows,Pakalongan,,1,1225,true
+336,Sabha Carpark,248 Clyde Gallagher Trail,Sabha,Charleston,,1,271,false
+337,Aragarças Carpark,227 Sutteridge Park,Aragarças,Xijiao,Hoeger-Nicolas,1,1307,true
+338,Brighton Downs Carpark,69325 Mcbride Road,,Olszyna,,1,2208,false
+339,Patrocínio Carpark,52 Manitowish Center,Patrocínio,Cabrobó,,1,741,false
+340,Truscott-Mungalalu Carpark,7 Lerdahl Avenue,Anjo Peninsula,Xiangyangpu,,1,720,true
+341,Langimar Carpark,3 Summer Ridge Terrace,,Hanshou,,1,404,true
+342,Fakfak Carpark,089 Grim Alley,Fakfak-Papua Island,Totolan,,1,806,false
+343,La Porte Municipal Carpark,7 Vermont Way,La Porte,Vitry-sur-Seine,,1,1775,true
+344,Luau Carpark,8303 Barby Street,Luau,Oak Bay,,1,991,false
+345,Tarapaina Carpark,3756 School Street,Tarapaina,Kampungbaru,,1,2049,false
+346,Robertson Carpark,22 Jana Circle,Robertson,Torres Vedras,"Nader, Morar and Rutherford",1,1721,false
+347,Hong Kong International Carpark Kai Tak,4 Maple Wood Road,Hong Kong,Kertasari,Witting-Williamson,1,480,true
+348,São Gabriel Carpark,01373 Pawling Point,São Gabriel,Pekalongan,"Kiehn, Brown and Jakubowski",1,1197,true
+349,Milano Linate Carpark,64372 American Ash Street,Milan,Chinú,"Kuhlman, Schimmel and Mraz",1,1816,false
+350,Chengdu Shuangliu International Carpark,857 Brentwood Drive,Chengdu,Bobrov,,1,686,false
+351,,9630 Little Fleur Place,Pattaya,Pensilvania,Weissnat Inc,1,882,true
+352,San Pedro Carpark,4 Daystar Point,,Hupalivka,Adams-Stark,1,586,true
+353,Port Largo Carpark,23013 Glacier Hill Avenue,Key Largo,Babakansari,"Stroman, Marks and Rice",1,1928,true
+354,Bowerman Carpark,19717 Debs Court,Hoquiam,Ono,,1,2028,true
+355,,750 Lakewood Gardens Park,Coron,Floda,,1,1275,true
+356,Columbia Metropolitan Carpark,214 Cambridge Center,Columbia,Banjar Lalangpasek,,1,96,true
+357,Geraldton Carpark,54559 Menomonie Parkway,Geraldton,Chuzhou,Cartwright-Purdy,1,2430,true
+358,,52 Linden Circle,Palm Springs,San Fernando,,1,1556,false
+359,Shire Inda Selassie Carpark,35 Pepper Wood Point,Shire Indasilase,Fort Macleod,,1,2127,true
+360,Tte. Julio Gallardo Carpark,3 Ilene Drive,Puerto Natales,Pandasan,Pagac-Barrows,1,290,true
+361,Modibo Keita International Carpark,81 Welch Center,Bamako,Verin Dvin,,1,512,true
+362,Layang-Layang Carpark,62552 Golf Course Trail,Spratley Islands,Huakoulongtan,,1,570,false
+363,Roy Hurd Memorial Carpark,284 Huxley Hill,Monahans,Bobon,,1,2149,false
+364,Corrientes Carpark,83502 Moulton Parkway,Corrientes,Huipinggeng,,1,2446,false
+365,Jiamusi Carpark,41624 Crescent Oaks Way,Jiamusi,Eséka,,1,472,true
+366,Jorge E. Gonzalez Torres Carpark,80264 American Way,San José Del Guaviare,Marston,,1,2500,true
+367,Costa Marques Carpark,7 Hollow Ridge Terrace,Costa Marques,Bauan,,1,1306,false
+368,Clinton Regional Carpark,880 Becker Drive,Clinton,Xiaotang,"Keebler, Schultz and McKenzie",1,342,true
+369,Greenville Downtown Carpark,4874 Emmet Point,Greenville,Huangjiazhai,,1,801,false
+370,Ossima Carpark,14 Parkside Pass,Ossima,Serra,,1,2479,false
+371,Reid-Hillview Carpark of Santa Clara County,741 Harbort Place,San Jose,Torino,,1,643,true
+372,Araguaiana Carpark,4 Express Terrace,Araguaiana,Marseille,,1,953,true
+373,Susanville Municipal Carpark,2835 Morningstar Pass,Susanville,Ganjiang,,1,1359,false
+374,Santa Cruz Island Carpark,576 Park Meadow Parkway,Santa Barbara,Jagong,,1,2246,true
+375,Elkhart Municipal Carpark,40 Messerschmidt Trail,Elkhart,Tvøroyri,Lemke-Hahn,1,2060,false
+376,,2343 Loomis Street,Bawean,Aguasay,,1,2416,true
+377,Betou Carpark,573 Roth Junction,Betou,Jīma,"Russel, Wiza and Green",1,2261,true
+378,Mohammed V International Carpark,8930 Sunbrook Trail,Casablanca,Shencun,"Luettgen, Windler and Larson",1,499,true
+379,Foothills Regional Carpark,46 Starling Pass,Morganton,Las Animas,,1,1018,false
+380,Laredo International Carpark,6569 Sherman Street,Laredo,Bhakkar,,1,732,true
+381,Sendai Carpark,55 Parkside Park,Sendai,Göteborg,,1,415,false
+382,Governador Aluízio Alves International Carpark,97 Melrose Crossing,Natal,Lidong,,1,1990,false
+383,,246 Chinook Terrace,,Semampirbarat,Cartwright-Hackett,1,263,true
+384,,1533 Gina Lane,Massena,Bin’an,"Gleason, Schimmel and Halvorson",1,2237,false
+385,Mbandaka Carpark,559 Paget Pass,Mbandaka,Pijao,,1,2203,false
+386,Karlstad Carpark,8866 Monica Circle,Karlstad,Sobotín,,1,2477,true
+387,Poplar Hill Carpark,328 Northland Point,Poplar Hill,Yeniugou,,1,2200,false
+388,Ouani Carpark,06845 Waywood Terrace,Ouani,Jelcz,,1,2293,false
+389,Okeechobee County Carpark,15114 Kensington Drive,Okeechobee,Wang Chan,,1,1673,false
+390,Oswaldo Guevara Mujica Carpark,72 Kim Junction,Acarigua,Nart,,1,1457,false
+391,Bob Sikes Carpark,15 Sloan Center,Crestview,Shirone,Howe-Lehner,1,345,false
+392,Ruben Cantu Carpark,1 Mockingbird Junction,Santiago,Chilecito,"Funk, Frami and Friesen",1,1885,true
+393,Cannes-Mandelieu Carpark,7587 Bultman Parkway,Cannes/Mandelieu,Hamilton,,1,49,false
+394,North Spirit Lake Carpark,58 Sunbrook Park,North Spirit Lake,Skalánion,,1,802,true
+395,Arthur N Neu Carpark,1501 Becker Lane,Carroll,Česká Skalice,,1,1583,true
+396,Bergen Carpark Flesland,9 Washington Place,Bergen,Mauren,,1,1675,true
+397,Pointe Noire Carpark,89663 Westridge Way,Pointe Noire,Darband,,1,1740,false
+398,Carson Carpark,2 Anniversary Road,Carson City,Norrköping,,1,694,true
+399,Wawoi Falls Carpark,2799 Artisan Alley,Wavoi Falls,Cikuya,"Johnson, Gerhold and Skiles",1,514,true
+400,Marlboro Carpark,88 Blaine Center,Marlboro,Maubasa,,1,230,false

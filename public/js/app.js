@@ -1,3 +1,4 @@
+/* Service Worker */
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     navigator.serviceWorker
@@ -7,6 +8,7 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+/* Navigation */
 const navWrapper = document.getElementById("topnav");
 const navButtons = document.querySelectorAll(".nav-btn");
 const navBtnArrows = Array.from(navButtons).map(button => button.querySelector("img"));
@@ -14,7 +16,7 @@ const subnavWrapper = document.getElementById("subnav-wrapper");
 const subnavMenus = document.querySelectorAll(".subnav-menu");
 
 navButtons.forEach(button => {
-    button.addEventListener('click', () => {
+    button.addEventListener("click", () => {
         const targetId = button.getAttribute('data-target');
         console.log(targetId);
         const targetMenu = document.getElementById(targetId);
@@ -38,4 +40,52 @@ navButtons.forEach(button => {
             childArrow.classList.add("arrow-open");
         };
     });
+});
+
+/* Search Up */
+const searchInput = document.getElementById("searchInput");
+const typeInput = document.getElementById("typeInput");
+const searchPlaceholders = {
+    name: "Search Name",
+    location: "Search Location",
+    company: "Search Company",
+};
+const searchOutput = document.getElementById("searchList");
+let debounceTimer;
+
+typeInput.addEventListener("change", (e) => {
+    searchInput.placeholder = searchPlaceholders[e.target.value];
+});
+
+async function searchDatabase(query, category) {
+    try {
+        const limit = 20
+        const response = await fetch(`/search?q=${encodeURIComponent(query)}&searchBy=${encodeURIComponent(category)}`);
+        const data = await response.json();
+
+        searchOutput.innerHTML = data.length >= 1
+            ? data.slice(0, limit).map(item =>
+                `<li>
+                    <img src="images\\resources\\Placeholder-Image.png" class="searchResult_logo">
+                    <div class="searchResult_name"><strong>${item.name}</strong></div>
+                    <div class="searchResult_location">${item.street}, ${item.suburb}, ${item.city}</div>
+                </li>`)
+            : "<li>No matching results were found.</li>";
+    }
+    catch (error) {
+        console.error("Search Error:", error);
+    }
+}
+
+searchInput.addEventListener("input", (e) => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+        searchDatabase(e.target.value.trim(), typeInput.value);
+    }, 250);
+});
+typeInput.addEventListener("input", (e) => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+        searchDatabase(searchInput.value.trim(), e.target.value);
+    }, 250);
 });

@@ -143,6 +143,20 @@
         object-fit: cover;
         padding: 8px;
     }
+    section.searchup {
+        width: 70%;
+        max-width: 55rem;
+        justify-self: center;
+        min-height: 8rem;
+        border-radius: 10px;
+    }
+    div.search-input {
+        display: flex;
+        justify-content: space-around;
+    }
+    input#searchInput {
+        width: 60%;
+    }
 
     hr.footer-hr {
         height: 12px;

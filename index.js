@@ -42,6 +42,30 @@ app.post("/add.html", function (req, res) {
   });
 });
 
+app.get('/search', (req, res) => {
+    const searchQuery = (req.query.q || '').trim();
+    const typeQuery = (req.query.searchBy);
+
+    let sql;
+    let params;
+
+    if (typeQuery == "location") {
+        sql = `SELECT * FROM carparks WHERE street LIKE ? OR suburb LIKE ? OR city LIKE ? LIMIT 21`;
+        params = [`%${searchQuery}%`, `%${searchQuery}%`, `%${searchQuery}%`];
+    }
+    else {
+        sql = `SELECT * FROM carparks WHERE ${typeQuery} LIKE ? LIMIT 22`;
+        params = [`%${searchQuery}%`]
+    }
+    const all = db.all(sql, params, (err, rows) => {
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
+        res.json(rows);
+    });
+});
+
+
 app.listen(3454, () =>
   console.log(
     "Server is running on Port 3454, visit http://localhost:3454/ or http://127.0.0.1:3454 to access your website"

@@ -8,6 +8,9 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+const path = window.location.pathname;
+
+
 /* Navigation */
 const navWrapper = document.getElementById("topnav");
 const navButtons = document.querySelectorAll(".nav-btn");
@@ -18,11 +21,9 @@ const subnavMenus = document.querySelectorAll(".subnav-menu");
 navButtons.forEach(button => {
     button.addEventListener("click", () => {
         const targetId = button.getAttribute('data-target');
-        console.log(targetId);
         const targetMenu = document.getElementById(targetId);
         const isAlreadyActive = button.classList.contains('active');
         const childArrow = button.firstElementChild;
-        console.log(isAlreadyActive);
 
         navButtons.forEach(btn => btn.classList.remove('active'));
         navButtons.forEach(btn => btn.firstElementChild.classList.remove("arrow-open"));
@@ -43,49 +44,58 @@ navButtons.forEach(button => {
 });
 
 /* Search Up */
-const searchInput = document.getElementById("searchInput");
-const typeInput = document.getElementById("typeInput");
-const searchPlaceholders = {
-    name: "Search Name",
-    location: "Search Location",
-    company: "Search Company",
-};
-const searchOutput = document.getElementById("searchList");
-let debounceTimer;
+if (path.includes("index") || path === "/") {
+    const searchInput = document.getElementById("searchInput");
+    const typeInput = document.getElementById("typeInput");
+    const searchPlaceholders = {
+        name: "Search Name",
+        location: "Search Location",
+        company: "Search Company",
+    };
+    const searchOutput = document.getElementById("searchList");
+    let debounceTimer;
 
-typeInput.addEventListener("change", (e) => {
-    searchInput.placeholder = searchPlaceholders[e.target.value];
-});
+    typeInput.addEventListener("change", (e) => {
+        searchInput.placeholder = searchPlaceholders[e.target.value];
+    });
 
-async function searchDatabase(query, category) {
-    try {
-        const limit = 20
-        const response = await fetch(`/search?q=${encodeURIComponent(query)}&searchBy=${encodeURIComponent(category)}`);
-        const data = await response.json();
+    async function searchDatabase(query, category) {
+        try {
+            const limit = 20
+            const response = await fetch(`search?q=${encodeURIComponent(query)}&searchBy=${encodeURIComponent(category)}`, { cache: "no-store" });
+            console.log(response);
+            const data = await response.json();
+            data.sort((a, b) => a.name.localeCompare(b.name));
+            console.log(limit, response, data);
 
-        searchOutput.innerHTML = data.length >= 1
-            ? data.slice(0, limit).map(item =>
-                `<li>
-                    <img src="images\\resources\\Placeholder-Image.png" class="searchResult_logo">
-                    <div class="searchResult_name"><strong>${item.name}</strong></div>
-                    <div class="searchResult_location">${item.street}, ${item.suburb}, ${item.city}</div>
-                </li>`)
-            : "<li>No matching results were found.</li>";
+            searchOutput.innerHTML = data.length >= 1
+                ? data.slice(0, limit).map(item =>
+                    `<li>
+                        <img src="images\\resources\\Placeholder-Image.png" class="searchResult-logo">
+                        <a href="/carpark">
+                            <div class="searchResult-name"><strong>${item.name}</strong></div>
+                            <div class="searchResult-location">${item.street}, ${item.suburb}, ${item.city}</div>
+                        </a>
+                    </li>`).join('')
+                : "<li>No matching results were found.</li>";
+        }
+        catch (error) {
+            console.error("Search Error:", error);
+        }
     }
-    catch (error) {
-        console.error("Search Error:", error);
-    }
+
+    searchDatabase('', typeInput.value);
+
+    searchInput.addEventListener("input", (e) => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            searchDatabase(e.target.value.trim(), typeInput.value);
+        }, 250);
+    });
+    typeInput.addEventListener("input", (e) => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+            searchDatabase(searchInput.value.trim(), e.target.value);
+        }, 250);
+    });
 }
-
-searchInput.addEventListener("input", (e) => {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => {
-        searchDatabase(e.target.value.trim(), typeInput.value);
-    }, 250);
-});
-typeInput.addEventListener("input", (e) => {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => {
-        searchDatabase(searchInput.value.trim(), e.target.value);
-    }, 250);
-});

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self';">
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Parking Better</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav id="prim-nav">
+        <ul id="topnav">
+            <li id="logo">
+                <a href="/" class="nav-btn">
+                    <img class="logo-img" src="images\logo.png" alt="Parking Better site logo." />
+                </a>
+            </li>
+            <li>
+                <button class="nav-btn" data-target="clientele">
+                    <img src="images\sprites\dropdownarrow.png" alt="">
+                    <span class="nav-label">PARKING BETTER</span>
+                </button>
+            </li>
+            <li>
+                <button class="nav-btn" data-target="searchup">
+                    <img src="images\sprites\dropdownarrow.png" alt="">
+                    <span class="nav-label">FIND PARKING</span>
+                </button>
+            </li>
+            <li>
+                <button class="nav-btn" data-target="history">
+                    <img src="images\sprites\dropdownarrow.png" alt="">
+                    <span class="nav-label">RECENT CARPARKS</span>
+                </button>
+            </li>
+            <li>
+                <button class="nav-btn" data-target="account">
+                    <img src="images\sprites\dropdownarrow.png" alt="">
+                    <span class="nav-label">ACCOUNT</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Subnav -->
+    <div id="subnav-wrapper">
+        <div id="clientele" class="subnav-menu inactive">
+            <ul>
+                <li>
+                    <a href="/business.html" class="nav-btn subnav-btn">
+                        <span class="subnav-label">Business</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/" aria-current="page" class="nav-btn subnav-btn">
+                        <span class="subnav-label">Public</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div id="searchup" class="subnav-menu inactive">
+            <ul>
+                <li>
+                    <a href="/search.html" aria-current="page" class="nav-btn subnav-btn">
+                        <span class="subnav-label">Find Parking</span> <!--later replace with form that reroutes to search.html-->
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div id="history" class="subnav-menu inactive">
+            <h2>Last Carparks</h2>
+            <div id="history-list">
+                <!--shows the last few, insert using code-->
+            </div>
+        </div>
+        <div id="account" class="subnav-menu inactive">
+            <h2 class="subnav-label" id="account-heading">Account</h2>
+            <ul>
+                <li>
+                    <!--signup-->
+                    <div id="account-list">
+                        <!--shows either sign in/sign up, or account pages-->
+                    </div>
+                </li>
+                <li>
+                    <!--signin-->
+
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Body -->
+    <main>
+        <div>
+            <section class="searchup container">
+                <h1>Search Carparks</h1>
+                <div class="search-input">
+                    <input type="search" id="searchInput" placeholder="Search Name" autocomplete="off" autocapitalize="on" />
+                    <select id="typeInput">
+                        <option value="name">Carpark Name</option>
+                        <option value="location">Location</option>
+                        <option value="company">Company</option>
+                    </select>
+                </div>
+                <hr />
+                <div class="search-output">
+                    <ul id="searchList"></ul>
+                </div>
+                <a href="/search.html">See more results</a>
+            </section>
+        </div>
+    </main>
+
+    <hr class="footer-hr" />
+    <!-- Footer -->
+    <footer>
+        <ul class="footer-container">
+            <li>
+                <ul>
+                    <li>
+                        <a href="/" aria-current="page" class="">
+                            <img class="logo-img" src="images\logo.png" alt="Parking Better site logo." />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/about.html" class="footer-link">
+                            <span>About</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li hidden>
+                <ul>
+                    <li>
+                        <a href="/" aria-current="page" class="">
+                            <img src="images\logo.png" alt="Parking Better site logo." />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/about.html" class="footer-link">
+                            <span>About</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+        <span>ParkingBetter.com©, sponsored by PbP Corp. (LeadPipe Corporation) </span>
+    </footer>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

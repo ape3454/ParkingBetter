@@ -1,5 +1,5 @@
 const assets = [
-  "./",
+  "index.html",
   "css/style.css",
   "js/app.js",
   "images/logo.png",
@@ -20,9 +20,9 @@ self.addEventListener("install", (installEvt) => {
       .open(CATALOGUE_ASSETS)
       .then((cache) => {
         console.log(cache);
-        cache.addAll(assets);
+        return cache.addAll(assets);
       })
-      .then(self.skipWaiting())
+      .then(() => self.skipWaiting())
       .catch((e) => {
         console.log(e);
       })
@@ -36,7 +36,7 @@ self.addEventListener("activate", function (evt) {
       .then((keyList) => {
         return Promise.all(
           keyList.map((key) => {
-            if (key === CATALOGUE_ASSETS) {
+            if (key !== CATALOGUE_ASSETS) {
               console.log("Removed old cache from", key);
               return caches.delete(key);
             }
@@ -48,6 +48,7 @@ self.addEventListener("activate", function (evt) {
 });
 
 self.addEventListener("fetch", function (evt) {
+  if (evt.request.method !== "GET" || evt.request.url.includes("/search")) { return; }
   evt.respondWith(
     fetch(evt.request).catch(() => {
       return caches.open(CATALOGUE_ASSETS).then((cache) => {

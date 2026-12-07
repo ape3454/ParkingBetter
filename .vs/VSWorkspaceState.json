@@ -7,9 +7,7 @@
     "\\public",
     "\\public\\css",
     "\\public\\images",
-    "\\public\\images\\resources",
-    "\\public\\js"
+    "\\public\\images\\resources"
   ],
-  "SelectedNode": "\\public\\images\\resources\\Placeholder-Image.png",
   "PreviewInSolutionExplorer": false
 }

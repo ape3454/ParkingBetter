@@ -3,11 +3,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Asimovian&family=Roboto+Slab:wght@100..900&display=swap");
 
 :root {
-    --divider-color: #027ca7;
-    --asimovian-regular: normal 400 1rem "Asimovian", "sans-serif";
-    --roboto-slab: normal 400 1rem "Roboto Slab", serif;
+--divider-color: #027ca7;
+--notice-color: #b6001b;
+--asimovian-regular: normal 400 1rem "Asimovian", "sans-serif";
+--roboto-slab: normal 400 1rem "Roboto Slab", serif;
 }
 
+/* Global */
     * {
         margin: 0;
         padding: 0;
@@ -25,6 +27,15 @@
     .arrow-open {
         transform: rotate(180deg);
     }
+    hr {
+        background-color: var(--divider-color);
+        height: 4px;
+    }
+    form ul {
+        list-style: none;
+    }
+
+    /* Navigation */
     nav {
         display: flex;
         justify-content: center;
@@ -87,10 +98,44 @@
 
     }
 
+    /* Footer */
+    footer {
+        border-top: 12px solid var(--divider-color);
+        margin-top: auto;
+        place-items: center;
+
+    }
+    footer ul {
+        display: flex;
+        margin: auto;
+        list-style: none;
+    }
+    footer ul.footer-container {
+        margin: 10px 5px;
+    }
+    footer ul li {
+        margin: 2px 8px;
+        align-self: center;
+    }
+    footer li img.logo-img {
+        width: 40px;
+    }
+    footer span{
+        margin-bottom: 5px;
+    }
+
+/* Template */
     body {
         background: #fdfdfd;
         font-family: "Nunito", sans-serif;
         font-size: 1rem;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+    }
+    body > * {
+        width: 100%;
+        height: 100%;
     }
     main {
         max-width: 98%;
@@ -172,7 +217,7 @@
         align-items: center;
         list-style: none;
     }
-    ul#searchList li, a {
+    ul#searchList li, ul#searchList a {
         display: flex;
         width: 100%;
         max-height: 2rem;
@@ -203,102 +248,109 @@
         text-overflow: ellipsis;
     }
 
-    hr.footer-hr {
-        height: 12px;
-        background-color: var(--divider-color);
-    }
-    footer {
-        place-items: center;
-    }
-    footer ul {
-        display: flex;
+    div.login-container, div.signup-container, #passInputContainer {
+        width: 80%;
+        max-width: 50rem;
+        justify-self: center;
         margin: auto;
-        list-style: none;
     }
-    footer ul.footer-container {
-        margin: 10px 5px;
+    #formError, .form-required {
+        font-size: 0.7rem;
+        color: var(--notice-color);
     }
-    footer ul li {
-        margin: 2px 8px;
-        align-self: center;
+    .form-required {
+        font-size: 0.5rem;
+        vertical-align: super;
     }
-    footer li img.logo-img {
-        width: 40px;
+    :where(.login-container, .signup-container) form {
+        margin: 1rem auto;
     }
-    footer span{
+    :where(.login-container, .signup-container) ul {
+        width: 90%;
+        justify-self: center;
         margin-bottom: 5px;
     }
-
-    /*.container {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-        grid-gap: 1rem;
-        justify-content: center;
-        align-items: center;
-        margin: auto;
-        padding: 1rem 0;
-    }
-    .card {
+    .form-li {
         display: flex;
-        align-items: center;
-        flex-direction: column;
-        width: 17rem;
-        background: #fff;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
-        border-radius: 10px;
-        margin: auto;
-        overflow: hidden;
+        justify-content: space-between;
+        margin: 5px 0;
     }
-    .card-image {
-        width: 100%;
-        height: 15rem;
-        object-fit: cover;
+    #passInputContainer {
+        margin: 0.8rem auto;
     }
-    .card-name {
-        color: #222;
-        font-weight: 700;
-        text-transform: capitalize;
-        font-size: 1.1rem;
-        margin-top: 0.5rem;
-    }
-    .card-about {
-        text-overflow: ellipsis;
-        width: 15rem;
-        white-space: nowrap;
-        overflow: hidden;
-        margin-bottom:1rem;
-    }
-    .btn {
-        border:none;
-        background:none;
-        border-radius:5px;
-        box-shadow:1px 1px 2px rgba(21, 21, 21, 0.1);
-        cursor:pointer;
-        font-size:1.25rem;
-        margin:0 1rem;
-        padding:.25rem 2rem;
-        transition:all .25s ease-in-out;
-        background: hsl(110,21%,93%);
-        color:hsl(141,100%,22%);
-        margin-bottom:1rem;
-    }
-    .btn:focus, .btn:hover {
-        box-shadow:1px 1px 2px rgba(21, 21, 21, 0.2);
-        background: hsl(111,21%,86%);
-    }
-    .about-container {
-        font-size:1.25rem;
-        margin-top:2rem;
-        text-align: justify;
-        text-justify: inter-word;
-    }
-    .form-control {
-    font-size: 1rem;
-    border-radius: 0.25rem;
-    padding: 0.5rem;
-    border: 1px solid #000;
-    margin: 1rem;
-    background: transparent;
-    transition: all 0.2s;
-    width:100%;
+
+
+
+/*.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    grid-gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    padding: 1rem 0;
+}
+.card {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 17rem;
+    background: #fff;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+    border-radius: 10px;
+    margin: auto;
+    overflow: hidden;
+}
+.card-image {
+    width: 100%;
+    height: 15rem;
+    object-fit: cover;
+}
+.card-name {
+    color: #222;
+    font-weight: 700;
+    text-transform: capitalize;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+}
+.card-about {
+    text-overflow: ellipsis;
+    width: 15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-bottom:1rem;
+}
+.btn {
+    border:none;
+    background:none;
+    border-radius:5px;
+    box-shadow:1px 1px 2px rgba(21, 21, 21, 0.1);
+    cursor:pointer;
+    font-size:1.25rem;
+    margin:0 1rem;
+    padding:.25rem 2rem;
+    transition:all .25s ease-in-out;
+    background: hsl(110,21%,93%);
+    color:hsl(141,100%,22%);
+    margin-bottom:1rem;
+}
+.btn:focus, .btn:hover {
+    box-shadow:1px 1px 2px rgba(21, 21, 21, 0.2);
+    background: hsl(111,21%,86%);
+}
+.about-container {
+    font-size:1.25rem;
+    margin-top:2rem;
+    text-align: justify;
+    text-justify: inter-word;
+}
+.form-control {
+font-size: 1rem;
+border-radius: 0.25rem;
+padding: 0.5rem;
+border: 1px solid #000;
+margin: 1rem;
+background: transparent;
+transition: all 0.2s;
+width:100%;
 }*/

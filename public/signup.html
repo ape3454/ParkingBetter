@@ -98,44 +98,49 @@
 
     <!-- Body -->
     <main>
-        <div>
-            <div class="container signup-container">
+        <div class="container signup-container">
+            <div class="form-title">
                 <h1>Sign Up</h1>
-                <form action="/signup" method="POST">
-                    <ul>
-                        <li class="form-li">
-                            <label for="fNameInput"><strong>First Name</strong><span class="form-required">*required</span></label>
-                            <input type="text" id="fNameInput" name="fName" placeholder="Enter First Name" required />
-                        </li>
-                        <li class="form-li">
-                            <label for="lNameInput"><strong>Last Name</strong><span class="form-required">*required</span></label>
-                            <input type="text" id="lNameInput" name="lName" placeholder="Enter Last Name" required />
-                        </li>
-                        <li class="form-li">
-                            <label for="phoneInput"><strong>Phone Number</strong><span class="form-required">*required</span></label>
-                            <input type="text" id="phoneInput" name="phone" placeholder="Enter Phone Number" required />
-                        </li>
-                        <li class="form-li">
-                            <label for="emailInput"><strong>Email Address</strong></label>
-                            <input type="text" id="emailInput" name="email" placeholder="Enter Email Address" required />
-                        </li>
-                        <li class="form-li">
-                            <div class="container" id="passInputContainer">
-                                <label for="passInput"><strong>Enter Password</strong><span class="form-required">*required</span></label>
-                                <input type="text" id="passInput" name="password" placeholder="Enter Password" required />
-                                <label for="passInputConf"><strong>Confirm Password</strong><span class="form-required">*required</span></label>
-                                <input type="text" id="passInputConf" name="passwordConf" placeholder="Re-enter Password" required />
-                            </div>
-                        </li>
-                    </ul>
-                    <button type="submit">Sign Up to ParkingBetter</button>
-                </form>
-                <p>Don't have an account? <a href="/signup">Sign Up</a></p>
+                <span id="formError"> </span>
             </div>
+            <hr />
+            <form action="/signup" method="POST" id="signupForm">
+                <ul>
+                    <li class="form-li">
+                        <label for="fNameInput"><strong>First Name</strong><span class="form-required">*required</span></label>
+                        <input type="text" id="fNameInput" name="fName" placeholder="Enter First Name" required />
+                    </li>
+                    <li class="form-li">
+                        <label for="lNameInput"><strong>Last Name</strong><span class="form-required">*required</span></label>
+                        <input type="text" id="lNameInput" name="lName" placeholder="Enter Last Name" required />
+                    </li>
+                    <li class="form-li">
+                        <label for="phoneInput"><strong>Phone Number</strong><span class="form-required">*required</span></label>
+                        <input type="text" id="phoneInput" name="phone" placeholder="Enter Phone Number" required />
+                    </li>
+                    <li class="form-li">
+                        <label for="emailInput"><strong>Email Address</strong></label>
+                        <input type="text" id="emailInput" name="email" placeholder="Enter Email Address" required />
+                    </li>
+                    <li class="form-li">
+                        <ul class="container" id="passInputContainer">
+                            <li class="form-li">
+                                <label for="passInput"><strong>Enter Password</strong><span class="form-required">*required</span></label>
+                                <input type="password" id="passInput" name="password" placeholder="Enter Password" required />
+                            </li>
+                            <li class="form-li">
+                                <label for="passInputConf"><strong>Confirm Password</strong><span class="form-required">*required</span></label>
+                                <input type="password" id="passInputConf" name="passwordConf" placeholder="Re-enter Password" required />
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <button type="submit">Sign Up to ParkingBetter</button>
+            </form>
+            <p>Already have an account? <a href="/login">Log In</a></p>
         </div>
     </main>
 
-    <hr class="footer-hr" />
     <!-- Footer -->
     <footer>
         <ul class="footer-container">

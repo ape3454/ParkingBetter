@@ -98,32 +98,29 @@
 
     <!-- Body -->
     <main>
-        <div>
-            <div class="container login-container">
-                <div>
-                    <h1>Login</h1>
-                    <span id="form-error"></span>
-                </div>
-
-                <form action="/login" method="POST">
-                    <ul>
-                        <li class="form-li">
-                            <label for="identifierInput"><strong>Phone Number or Email Address</strong></label>
-                            <input type="text" id="identifierInput" name="identifier" placeholder="Enter Phone or Email" required />
-                        </li>
-                        <li class="form-li">
-                            <label for="passInput"><strong>Password</strong></label>
-                            <input type="text" id="passInput" name="password" placeholder="Enter Password" required />
-                        </li>
-                    </ul>
-                    <button type="submit">Login to ParkingBetter</button>
-                </form>
-                <p>Don't have an account? <a href="/signup">Sign Up</a></p>
+        <div class="container login-container">
+            <div class="form-title">
+                <h1>Login</h1>
+                <span id="formError"> </span>
             </div>
+            <hr />
+            <form id="loginForm">
+                <ul>
+                    <li class="form-li">
+                        <label for="identifierInput"><strong>Phone Number or Email Address</strong></label>
+                        <input type="text" id="identifierInput" name="identifier" placeholder="Enter Phone or Email" required />
+                    </li>
+                    <li class="form-li">
+                        <label for="passInput"><strong>Password</strong></label>
+                        <input type="password" id="passInput" name="password" placeholder="Enter Password" required />
+                    </li>
+                </ul>
+                <button type="submit">Login to ParkingBetter</button>
+            </form>
+            <p>Don't have an account? <a href="/signup">Sign Up</a></p>
         </div>
     </main>
 
-    <hr class="footer-hr" />
     <!-- Footer -->
     <footer>
         <ul class="footer-container">

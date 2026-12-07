@@ -19,11 +19,6 @@ let bodyParser = require("body-parser");
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
 
-app.use((req, res, next) => {
-    console.log(`[${req.method}] ${req.url}`);
-    next();
-})
-
 
 app.use(
     session({
@@ -32,6 +27,10 @@ app.use(
         saveUninitialized: false,
         cookie: { maxAge: 1000 * 60 * 60 }
     })
+    /* session attributes : {
+        userId : { integer, id of user in database },
+        name : { array<string> [first name in database, last name in database] }, 
+        } */
 );
 
 function requireAuth(req, res, next) {
@@ -44,6 +43,15 @@ function requireAuth(req, res, next) {
 app.get("/", function (req, res) {
   res.sendFile(path.join(__dirname, "public/index.html"));
 });
+
+app.get("/auth-status", (req, res) => {
+    if (req.session && req.session.name) {
+        res.json({ signedIn: true, user: req.session.user });
+    }
+    else {
+        res.json({ signedIn: false })
+    }
+})
 
 app.get("/search", (req, res) => {
     const searchQuery = (req.query.q || '').trim();
@@ -94,14 +102,14 @@ app.post("/signup", async (req, res) => {
         db.run(query, params, function (err) {
             if (err) {
                 if (err.message.includes("UNIQUE constraint failed")) {
-                    return res.status(400).send("Phone or Email is already linked to an account.");
+                    return res.status(400).json({ error: "Phone or Email is already linked to an account." });
                 }
-                return res.status(500).send("Database error.");
+                return res.status(500).json({ error: "Database error." });
             }
 
             req.session.userId = this.lastID;
             req.session.name = [fName, lName];
-            res.redirect('/');
+            res.josn({ redirectUrl: "/" });
         });
     }
     catch (error) {
@@ -112,19 +120,23 @@ app.post("/signup", async (req, res) => {
 app.post("/login", (req, res) => {
     const { identifier, password } = req.body;
 
+    if (!identifier || !password) {
+        return res.status(400).json({ error: "Username and Password are required." })
+    }
+
     const query = `SELECT * FROM users_public WHERE phone = ? OR email = ?`;
     const params = [identifier, identifier];
     db.get(query, params, async (err, user) => {
         if (err) {
-            return res.status(500).json("Server error. Please try again.");
+            return res.status(500).json({ error: "Server error. Please try again." });
         }
         if (!user || !(await bcrypt.compare(password, user.password))) {
-            return res.status(401).json({ error: "Invalid login identifer or password." });/*maybe change 'login identifier' to something else, sounds ugly*/
+            return res.status(401).json({ error: "Invalid login or password." });
         }
 
         req.session.userId = user.id;
         req.session.name = [user.fName, user.lName];
-        res.redirect('/');
+        res.json({ redirectUrl: "/" });
     });
 });
 
@@ -132,27 +144,6 @@ app.post("/logout", (req, res) => {
     req.session.destroy(() => {
         res.redirect('/');
     });
-});
-
-app.post("/add", function (req, res) {
-  db.serialize(() => {
-    db.run(
-      "INSERT INTO contact_list(email,name) VALUES(?,?)",
-      [req.body.email, req.body.name],
-      function (err) {
-        if (err) {
-          return console.log(err.message);
-        }
-        res.send(
-          "Thank you " +
-            req.body.name +
-            " we have added your email " +
-            req.body.email +
-            " to our distribution list."
-        );
-      }
-    );
-  });
 });
 
 app.listen(3454, () =>

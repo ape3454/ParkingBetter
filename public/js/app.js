@@ -63,10 +63,10 @@ if (path.includes("index") || path === "/") {
         try {
             const limit = 20
             const response = await fetch(`search?q=${encodeURIComponent(query)}&searchBy=${encodeURIComponent(category)}`, { cache: "no-store" });
-            console.log(response);
+            // console.log(response);
             const data = await response.json();
             data.sort((a, b) => a.name.localeCompare(b.name));
-            console.log(limit, response, data);
+            // console.log(limit, response, data);
 
             searchOutput.innerHTML = data.length >= 1
                 ? data.slice(0, limit).map(item =>
@@ -98,4 +98,32 @@ if (path.includes("index") || path === "/") {
             searchDatabase(searchInput.value.trim(), e.target.value);
         }, 250);
     });
+}
+
+/* Login and Sign Up */
+else if (path.includes("login") || path.includes("signup")) {
+    const signForm = path.includes("signup");
+
+    const form = document.getElementById(signForm ? "signupForm" : "loginForm");
+    const errorMessage = document.getElementById("formError");
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorMessage.textContent = ' ';
+        const data = Object.fromEntries(new FormData(form).entries());
+        const response = await fetch(`/${signForm ? "signup" : "login" }`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+
+        if (!response.ok) {
+            errorMessage.textContent = `*${result.error}`
+        }
+        else {
+            window.location.href = result.redirectUrl;
+        }
+    })
+
 }

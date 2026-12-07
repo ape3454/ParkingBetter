@@ -18,14 +18,15 @@
     strong {
         font-size: calc(1em + 0.2rem);
     }
-    .inactive {
-        display: none;
-    }
     .open {
         transform: translate(0, 10px);
     }
     .arrow-open {
         transform: rotate(180deg);
+    }
+    .goto-arrow {
+        height: 0.8rem;
+        transform: rotate(90deg);
     }
     hr {
         background-color: var(--divider-color);
@@ -69,7 +70,7 @@
         display: flex;
         justify-content: center;
     }
-    nav ul li a, button {
+    nav ul li a, nav ul li button {
         text-decoration-line: none;
         text-transform: uppercase;
         color: #393b45;
@@ -94,7 +95,13 @@
     div#subnav-wrapper ul li {
         font-size: 30px;
     }
-    div#subnav-wrapper ul li a {
+    div#subnav-wrapper a.subnav-link {
+        text-decoration: none;
+        font: var(--asimovian-regular);
+        font-size: 1.5rem;
+        color: inherit;
+    }
+    div#subnav-wrapper span.subnav-label {
 
     }
 

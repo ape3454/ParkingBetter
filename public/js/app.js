@@ -12,6 +12,34 @@ const path = window.location.pathname;
 
 
 /* Navigation */
+const accSignin = document.getElementById("account-signin");
+const accProfile = document.getElementById("account-list");
+
+if (accSignin && accProfile) {
+    accSignin.hidden = true;
+    accProfile.hidden = true;
+
+    async function navbarAuth() {
+        try {
+            const response = await fetch("auth-status");
+            const data = await response.json();
+            console.log(data);
+
+            if (data.signedIn) {
+                accProfile.hidden = false;
+            }
+            else {
+                accSignin.hidden = false;
+            }
+        }
+        catch (err) {
+            console.log("Failed to authenticate session,", err);
+        }
+    }
+
+    navbarAuth();
+}
+
 const navWrapper = document.getElementById("topnav");
 const navButtons = document.querySelectorAll(".nav-btn");
 const navBtnArrows = Array.from(navButtons).map(button => button.querySelector("img"));
@@ -27,16 +55,16 @@ navButtons.forEach(button => {
 
         navButtons.forEach(btn => btn.classList.remove('active'));
         navButtons.forEach(btn => btn.firstElementChild.classList.remove("arrow-open"));
-        subnavMenus.forEach(menu => menu.classList.add('inactive'));
+        subnavMenus.forEach(menu => menu.hidden = true);
 
         if (isAlreadyActive) {
             subnavWrapper.classList.remove("open");
-            targetMenu.classList.add("inactive");
+            targetMenu.hidden = true;
             childArrow.classList.remove("arrow-open");
         }
         else {
             button.classList.add("active");
-            targetMenu.classList.remove("inactive");
+            targetMenu.hidden = false;
             subnavWrapper.classList.add("open");
             childArrow.classList.add("arrow-open");
         };

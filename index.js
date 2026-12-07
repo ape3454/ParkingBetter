@@ -45,12 +45,10 @@ app.get("/", function (req, res) {
 });
 
 app.get("/auth-status", (req, res) => {
-    if (req.session && req.session.name) {
-        res.json({ signedIn: true, user: req.session.user });
-    }
-    else {
-        res.json({ signedIn: false })
-    }
+    res.json({
+        signedIn: Boolean(req.session),
+        name: req.session.user ? req.session.name : null,
+    })
 })
 
 app.get("/search", (req, res) => {
@@ -97,23 +95,27 @@ app.post("/signup", async (req, res) => {
     try {
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        const query = `INSERT INTO users_public (first_name, last_name, phone, email, password) VALUES (?, ?, ?, ?, ?)`;
+        const query = `INSERT INTO users_public (id, first_name, last_name, phone, email, password) VALUES ((SELECT IFNULL(MAX(id), 0) + 1 FROM users_public), ?, ?, ?, ?, ?)`;
         const params = [fName, lName, phone, email, hashedPassword]
+        console.log(query, params);
         db.run(query, params, function (err) {
             if (err) {
+                console.log(err);
                 if (err.message.includes("UNIQUE constraint failed")) {
                     return res.status(400).json({ error: "Phone or Email is already linked to an account." });
                 }
-                return res.status(500).json({ error: "Database error." });
+                else {
+                    return res.status(500).json({ error: "Database error." });
+                }
             }
 
             req.session.userId = this.lastID;
             req.session.name = [fName, lName];
-            res.josn({ redirectUrl: "/" });
+            res.json({ redirectUrl: "/" });
         });
     }
     catch (error) {
-        res.status(500).send("Server error.");
+        res.status(500).json({ error: "Server error." });
     }
 });
 

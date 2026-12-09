@@ -17,7 +17,7 @@
     <nav id="prim-nav">
         <ul id="topnav">
             <li id="logo">
-                <a href="/" aria-current="page" class="nav-btn">
+                <a href="/" class="nav-btn">
                     <img class="logo-img" src="images\logo.png" alt="Parking Better site logo." />
                 </a>
             </li>
@@ -69,7 +69,7 @@
         <div id="searchup" class="subnav-menu" hidden>
             <ul>
                 <li>
-                    <a href="/search" class="subnav-link">
+                    <a href="/searchpage" class="subnav-link">
                         <span class="subnav-label">Find Parking</span> <!--later replace with form that reroutes to search.html-->
                         <img src="images\sprites\themedArrow.png" class="goto-arrow" />
                     </a>
@@ -131,21 +131,73 @@
     <!-- Body -->
     <main>
         <div>
-            <section class="searchup container">
+            <section class="adv-searchup container">
                 <h1>Search Carparks</h1>
-                <div class="search-input">
-                    <input type="search" id="searchInput" placeholder="Search Name" autocomplete="off" autocapitalize="on" />
-                    <select id="typeInput">
-                        <option value="name">Carpark Name</option>
-                        <option value="location">Location</option>
-                        <option value="company">Company</option>
-                    </select>
-                </div>
+                <span id="formError"> </span>
+                <form method="GET" id="searchForm">
+                    <ul class="advanced-search">
+                        <li class="form-li">
+                            <label for="locationInput"><strong>Carpark Location</strong></label>
+                            <input type="text" id="locationInput" name="location" placeholder="Optional" />
+                        </li>
+                        <li class="form-li">
+                            <label for="carparkNameInput"><strong>Carpark Name</strong></label>
+                            <input type="text" id="carparkNameInput" name="carparkName" placeholder="Optional" />
+                        </li>
+                        <li class="form-li">
+                            <label for="companyInput"><strong>Carpark Company</strong></label>
+                            <input type="text" id="companyInput" name="company" placeholder="Optional" />
+                        </li>
+                        <li>
+                            <div id="sliderGroup" style="--capacitySlider1: 0; --capacitySlider2: 2500; --min: 0; --max: 2500;">
+                                <div>
+                                    <strong>Carpark Capacity At Least:</strong>
+                                    <p>
+                                        Between
+                                        <b><output for="capacitySlider1" style="--c: min(var(--capacitySlider1), var(--capacitySlider2))"></output></b>
+                                        and
+                                        <b><output for="capacitySlider2" style="--c: max(var(--capacitySlider1), var(--capacitySlider2))"></output></b>
+                                    </p>
+                                </div>
+                                <div id="multi-slider" role="group" aria-labelledby="multi-lbl">
+                                    <!-- Style is defined here because it is pointless in style.css file -->
+                                    <label class="sr-only" for="capacitySlider1">Value A:</label>
+                                    <input type="range" id="capacitySlider1" name="capacity1" min="0" max="2500" value="0" step="100" />
+                                    <label class="sr-only" for="capacitySlider2">Value B:</label>
+                                    <input type="range" id="capacitySlider2" name="capacity2" min="0" max="2500" value="2500" step="100" />
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <input type="hidden" id="pageLimit" name="pageLimit" value="75" />
+
+                    <button type="submit">Search For Carparks</button>
+                </form>
                 <hr />
-                <div class="search-output">
+                <div class="adv-search-output">
                     <ul id="searchList"></ul>
                 </div>
-                <a href="/search.html">See more results</a>
+                <div id="searchPagination" class="pagination">
+                    <ul id="paginationUl">
+                        <li id="paginationBack">
+                            <a>
+                                <img src="images\sprites\themedArrow.png" class="back-arrow" />
+                                <strong>Previous Page</strong>
+                            </a>
+                        </li>
+                        <li id="paginationText"> <!-- Showing 0-50 of 2500 -->
+                            <p>Showing <b id="resultsCurrent"></b> of <b id="resultsTotal"></b> results.</p>
+                            <p><b id="paginationCurrent"></b> of <b id="paginationTotal"></b> pages.</p>
+                        </li>
+                        <li id="paginationNext">
+                            <a>
+                                <strong>Next Page</strong>
+                                <img src="images\sprites\themedArrow.png" class="next-arrow" />
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </section>
         </div>
     </main>

@@ -3,11 +3,12 @@
 
 <head>
     <meta charset="UTF-8" />
+    <base href="/"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <meta http-equiv="Content-Security-Policy" content="script-src 'self';">
     <link rel="stylesheet" href="css/style.css" />
-    <title>Parking Better</title>
+    <title>Parking Better</title> <!-- Change title to be different pages -->
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" type="image/x-icon" href="images/favicon.png">
 </head>
@@ -17,7 +18,7 @@
     <nav id="prim-nav">
         <ul id="topnav">
             <li id="logo">
-                <a href="/" aria-current="page" class="nav-btn">
+                <a href="/" class="nav-btn">
                     <img class="logo-img" src="images\logo.png" alt="Parking Better site logo." />
                 </a>
             </li>
@@ -69,7 +70,7 @@
         <div id="searchup" class="subnav-menu" hidden>
             <ul>
                 <li>
-                    <a href="/search" class="subnav-link">
+                    <a href="/searchpage" class="subnav-link">
                         <span class="subnav-label">Find Parking</span> <!--later replace with form that reroutes to search.html-->
                         <img src="images\sprites\themedArrow.png" class="goto-arrow" />
                     </a>
@@ -131,45 +132,28 @@
     <!-- Body -->
     <main>
         <div>
-            <img class="carpark-image" href="images\resources\Placeholder-Image.png" />
-            <div class="landing-desc">
-                <ul class="desc-list">
-                    <li id="left-desc">
-                        <div class="container small-container">
-                            <div class="desc-cont-text">
-                                <span class="desc-text">
-                                    We're working with <strong>100+ companies across the world</strong> and collating it for you
-                                </span>
-                            </div>
-                            <img src="images\resources\Placeholder-Image.png" />
+            <section class="top-section">
+                <img class="desc-img" src="images\resources\carpark-pixabay-1.jpg" alt="Image of empty car park." />
+                <div class="carpark-desc">
+                    <div class="page-buttons">
+                        <a href="/go-back">Go Back</a>
+                        <div class="extra-buttons">​</div>
+                    </div>
+                    <div class="desc-content container">
+                        <div class="desc-information">
+                            <h1 id="descTitle">​</h1>
+                            <h2 id="descLocation">​</h2>
+                            <h3 id="shortDesc">​</h3>
+                            <hr />
+                            <h2 id="descCompany">​</h2>
+                            <h2 id="descCapacity">​</h2>
+                            <h2 id="descPrivate">​</h2>
+                            <h2 id="descPricing">​</h2>
                         </div>
-                    </li>
-                    <li id="right-desc">
-                        <div class="container small-container">
-                            <div class="desc-cont-text">
-                                <span class="desc-text">
-                                    We offer <strong>great deals</strong> and <strong>early bookings</strong> to the carpark <strong>you</strong> need
-                                </span>
-                            </div>
-                            <img src="images\resources\Placeholder-Image.png" />
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="search-input">
-                <label for="searchInput"><strong>Search Carparks</strong></label>
-                <input type="search" id="searchInput" placeholder="Search Name" autocomplete="off" autocapitalize="on" />
-                <select id="typeInput">
-                    <option value="name">Carpark Name</option>
-                    <option value="location">Location</option>
-                    <option value="company">Company</option>
-                </select>
-            </div>
-            <hr />
-            <div class="search-output">
-                <ul id="searchList"></ul>
-            </div>
-            <a href="/search.html">See more results</a>
+                        <img class="mapNotFound" src="images\resources\mapNotFound.png"/>
+                    </div>
+                </div>
+            </section>
         </div>
     </main>
 
@@ -184,7 +168,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="/about.html" class="footer-link">
+                        <a href="/about" class="footer-link">
                             <span>About</span>
                         </a>
                     </li>
@@ -198,7 +182,7 @@
                         </a>
                     </li>
                     <li>
-                        <a href="/about.html" class="footer-link">
+                        <a href="/about" class="footer-link">
                             <span>About</span>
                         </a>
                     </li>

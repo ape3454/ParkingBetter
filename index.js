@@ -45,9 +45,11 @@ app.get("/", function (req, res) {
 });
 
 app.get("/auth-status", (req, res) => {
+    const signedin = Boolean(req.session.userId);
+    console.log(req.session.userId, req.session.name);
     res.json({
-        signedIn: Boolean(req.session),
-        name: req.session.user ? req.session.name : null,
+        signedIn: signedin,
+        name: signedin ? req.session.name : null,
     })
 })
 
@@ -55,18 +57,18 @@ app.get("/search", (req, res) => {
     const searchQuery = (req.query.q || '').trim();
     const typeQuery = (req.query.searchBy);
 
-    let sql;
+    let query;
     let params;
 
     if (typeQuery == "location") {
-        sql = `SELECT * FROM carparks WHERE street LIKE ? OR suburb LIKE ? OR city LIKE ? ORDER BY name ASC LIMIT 15`;
+        query = `SELECT * FROM carparks WHERE street LIKE ? OR suburb LIKE ? OR city LIKE ? ORDER BY name ASC LIMIT 15`;
         params = [`%${searchQuery}%`, `%${searchQuery}%`, `%${searchQuery}%`];
     }
     else {
-        sql = `SELECT * FROM carparks WHERE ${typeQuery} LIKE ? ORDER BY name ASC LIMIT 15`;
+        query = `SELECT * FROM carparks WHERE ${typeQuery} LIKE ? ORDER BY name ASC LIMIT 15`;
         params = [`%${searchQuery}%`]
     }
-    const all = db.all(sql, params, (err, rows) => {
+    const all = db.all(query, params, (err, rows) => {
         if (err) {
             return res.status(500).json({ error: err.message });
         }
@@ -74,7 +76,72 @@ app.get("/search", (req, res) => {
     });
 });
 
+app.get("/search-advanced", (req, res) => {
+    const { location, carparkName, company, capacity1, capacity2, pageLimit, page } = req.query;
+    console.log(req.query, "this query");
+    
+    try {
+        const query = `SELECT * FROM carparks WHERE name LIKE ? AND (street LIKE ? OR suburb LIKE ? OR city LIKE ?) AND company LIKE ? AND capacity BETWEEN ? AND ?  ORDER BY free_capacity DESC`
+        const params = [`%${carparkName}%`, `%${location}%`, `%${location}%`, `%${location}%`, `%${company}%`, `${Math.min(+capacity1, +capacity2)}`, `${Math.max(+capacity1, +capacity2)}`]
+        
+        console.log(query, params);
+
+        const all = db.all(query, params, (err, rows) => {
+            if (err) {
+                return res.status(500).json({ error: err.message });
+            }
+
+            const totalResults = rows.length;
+            const totalPages = Math.ceil(totalResults / pageLimit) || 1;
+            const pageNumber = Math.min(page, totalPages);
+            const startIndex = (pageNumber - 1) * pageLimit;
+            const rowsDisplay = rows.slice(startIndex, startIndex + pageLimit);
+
+            console.log(totalResults, totalPages, pageNumber, startIndex);
+
+            res.json({
+                results: rowsDisplay,
+                pagination: {
+                    pageNumber,
+                    totalPages,
+                    totalResults,
+                    pageLimit
+                }
+            });
+        })
+    }
+    catch (error) {
+        res.status(500).json({ error: "Server error." });
+        console.log(error);
+    }
+})
+
+app.get("/carpark/:id", (req, res) => {
+    res.sendFile(path.join(__dirname, "/carpark.html"))
+})
+
+app.get("/go-back", (req, res) => {
+    const previousPage = req.get("Referrer") || '/';
+    res.redirect(previousPage);
+})
+
 app.use(express.static(path.join(__dirname, "public"), { extensions: ['html'] }));
+
+app.get("/carpark-get/:id", (req, res) => {
+    const query = `SELECT * FROM carparks WHERE id = ?`;
+    const params = [carparkId]
+    console.log(query, params, "heloooooo")
+
+    db.get(query, params, (err, row) => {
+        if (err) {
+            return res.status(500).json({ error: err.message });
+        }
+        if (!row) {
+            return res.status(404).json({ error: "Carpark Not Found" });
+        }
+        res.json(row);
+    })
+})
 
 app.post("/signup", async (req, res) => {
     const { fName, lName, email, phone, password, passwordConf} = req.body;
@@ -137,7 +204,8 @@ app.post("/login", (req, res) => {
         }
 
         req.session.userId = user.id;
-        req.session.name = [user.fName, user.lName];
+        req.session.name = [user.first_name, user.last_name];
+        console.log(req.session, user);
         res.json({ redirectUrl: "/" });
     });
 });

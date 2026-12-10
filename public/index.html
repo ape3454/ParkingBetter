@@ -8,6 +8,7 @@
     <meta http-equiv="Content-Security-Policy" content="script-src 'self';">
     <link rel="stylesheet" href="css/style.css" />
     <title>Parking Better</title> <!-- Change title to be different pages -->
+    <meta name="description" content="Landing page of Parking Better with search bar for searching carparks."/>
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" type="image/x-icon" href="images/favicon.png">
 </head>
@@ -55,13 +56,13 @@
                 <li>
                     <a href="/business" class="subnav-link">
                         <span class="subnav-label">Business</span>
-                        <img src="images\sprites\themedArrow.png" class="goto-arrow"/>
+                        <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                     </a>
                 </li>
                 <li>
                     <a href="/" class="subnav-link">
                         <span class="subnav-label">Public</span>
-                        <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                        <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                     </a>
                 </li>
             </ul>
@@ -71,7 +72,7 @@
                 <li>
                     <a href="/searchpage" class="subnav-link">
                         <span class="subnav-label">Find Parking</span> <!--later replace with form that reroutes to search.html-->
-                        <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                        <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                     </a>
                 </li>
             </ul>
@@ -88,13 +89,13 @@
                     <li>
                         <a href="/signup" class="subnav-link">
                             <span class="subnav-label">Sign Up</span>
-                            <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                         </a>
                     </li>
                     <li>
                         <a href="/login" class="subnav-link">
                             <span class="subnav-label">Log In</span>
-                            <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                         </a>
                     </li>
                 </ul>
@@ -105,7 +106,7 @@
                     <li id="profile" class="account-li">
                         <a href="/profile" class="subnav-link">
                             <span>Go To Profile</span>
-                            <img src="images\sprites\themedArrow.png" class="goto-arrow"/>
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                         </a>
                     </li>
                     <li id="membership" class="account-li" hidden>
@@ -114,13 +115,13 @@
                     <li id="history" class="account-li">
                         <a href="my-carparks" class="subnav-link">
                             <span>Booked Carparks</span>
-                            <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                         </a>
                     </li>
                     <li>
                         <a href="saved-carparks" class="subnav-link">
                             <span>Saved Carparks</span>
-                            <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                         </a>
                     </li>
                 </ul>
@@ -147,7 +148,7 @@
                                         We're working with <strong>100+ companies across the world</strong> and collating it for you
                                     </span>
                                 </div>
-                                <img src="images\resources\Placeholder-Image.png"/>
+                                <img src="images\resources\Placeholder-Image.png" alt="Empty carpark building with billboard sign outside entrance."/>
                             </div>
                         </li>
                         <li id="right-desc">
@@ -157,7 +158,7 @@
                                         We offer <strong>great deals</strong> and <strong>early bookings</strong> to the carpark <strong>you</strong> need
                                     </span>
                                 </div>
-                                <img src="images\resources\Placeholder-Image.png" />
+                                <img src="images\resources\Placeholder-Image.png" alt="Hand reaching out of car to get ticket from a carpark ticket machine."/>
                             </div>
                         </li>
                     </ul>
@@ -167,6 +168,7 @@
                 <div class="search-input">
                     <label for="searchInput"><strong>Search Carparks</strong></label>
                     <input type="search" id="searchInput" placeholder="Search Name" autocomplete="off" autocapitalize="on"/>
+                    <label for="typeInput"><strong>Search By:</strong></label>
                     <select id="typeInput">
                         <option value="name">Carpark Name</option>
                         <option value="location">Location</option>

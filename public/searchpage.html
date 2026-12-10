@@ -8,6 +8,7 @@
     <meta http-equiv="Content-Security-Policy" content="script-src 'self';">
     <link rel="stylesheet" href="css/style.css" />
     <title>Parking Better</title>
+    <meta name="description" content="Carpark Search page with location, name and company text inputs, and capacity slider input to search for carparks fitting the constraints."/>
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" type="image/x-icon" href="images/favicon.png">
 </head>
@@ -55,13 +56,13 @@
                 <li>
                     <a href="/business" class="subnav-link">
                         <span class="subnav-label">Business</span>
-                        <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                        <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                     </a>
                 </li>
                 <li>
                     <a href="/" class="subnav-link">
                         <span class="subnav-label">Public</span>
-                        <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                        <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                     </a>
                 </li>
             </ul>
@@ -71,7 +72,7 @@
                 <li>
                     <a href="/searchpage" class="subnav-link">
                         <span class="subnav-label">Find Parking</span> <!--later replace with form that reroutes to search.html-->
-                        <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                        <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                     </a>
                 </li>
             </ul>
@@ -88,13 +89,13 @@
                     <li>
                         <a href="/signup" class="subnav-link">
                             <span class="subnav-label">Sign Up</span>
-                            <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                         </a>
                     </li>
                     <li>
                         <a href="/login" class="subnav-link">
                             <span class="subnav-label">Log In</span>
-                            <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                         </a>
                     </li>
                 </ul>
@@ -105,7 +106,7 @@
                     <li id="profile" class="account-li">
                         <a href="/profile" class="subnav-link">
                             <span>Go To Profile</span>
-                            <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                         </a>
                     </li>
                     <li id="membership" class="account-li" hidden>
@@ -114,13 +115,13 @@
                     <li id="history" class="account-li">
                         <a href="my-carparks" class="subnav-link">
                             <span>Booked Carparks</span>
-                            <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                         </a>
                     </li>
                     <li>
                         <a href="saved-carparks" class="subnav-link">
                             <span>Saved Carparks</span>
-                            <img src="images\sprites\themedArrow.png" class="goto-arrow" />
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                         </a>
                     </li>
                 </ul>
@@ -180,9 +181,9 @@
                 </div>
                 <div id="searchPagination" class="pagination">
                     <ul id="paginationUl">
-                        <li id="paginationBack">
+                        <li id="paginationBack" class="container">
                             <a>
-                                <img src="images\sprites\themedArrow.png" class="back-arrow" />
+                                <img src="images\sprites\themedArrow.png" class="back-arrow" alt="Arrow pointing left."/>
                                 <strong>Previous Page</strong>
                             </a>
                         </li>
@@ -190,10 +191,10 @@
                             <p>Showing <b id="resultsCurrent"></b> of <b id="resultsTotal"></b> results.</p>
                             <p><b id="paginationCurrent"></b> of <b id="paginationTotal"></b> pages.</p>
                         </li>
-                        <li id="paginationNext">
+                        <li id="paginationNext" class="container">
                             <a>
                                 <strong>Next Page</strong>
-                                <img src="images\sprites\themedArrow.png" class="next-arrow" />
+                                <img src="images\sprites\themedArrow.png" class="next-arrow" alt="Arrow pointing right."/>
                             </a>
                         </li>
                     </ul>

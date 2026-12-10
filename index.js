@@ -94,10 +94,9 @@ app.get("/search-advanced", (req, res) => {
             const totalResults = rows.length;
             const totalPages = Math.ceil(totalResults / pageLimit) || 1;
             const pageNumber = Math.min(page, totalPages);
-            const startIndex = (pageNumber - 1) * pageLimit;
-            const rowsDisplay = rows.slice(startIndex, startIndex + pageLimit);
-
-            console.log(totalResults, totalPages, pageNumber, startIndex);
+            const startIndex = (pageNumber - 1) * +pageLimit;
+            const rowsDisplay = rows.slice(startIndex, startIndex + +pageLimit);
+            console.log(totalResults, totalPages, pageNumber, startIndex, pageLimit);
 
             res.json({
                 results: rowsDisplay,
@@ -117,7 +116,7 @@ app.get("/search-advanced", (req, res) => {
 })
 
 app.get("/carpark/:id", (req, res) => {
-    res.sendFile(path.join(__dirname, "/carpark.html"))
+    res.sendFile(path.join(__dirname, "public/carpark.html"))
 })
 
 app.get("/go-back", (req, res) => {
@@ -129,7 +128,7 @@ app.use(express.static(path.join(__dirname, "public"), { extensions: ['html'] })
 
 app.get("/carpark-get/:id", (req, res) => {
     const query = `SELECT * FROM carparks WHERE id = ?`;
-    const params = [carparkId]
+    const params = [req.params.id]
     console.log(query, params, "heloooooo")
 
     db.get(query, params, (err, row) => {

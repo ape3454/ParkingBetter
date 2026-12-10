@@ -97,7 +97,7 @@ if (path.includes("index") || path === "/") {
             searchOutput.innerHTML = data.length >= 1
                 ? data.slice(0, limit).map(item =>
                     `<li>
-                        <img src="images\\resources\\Placeholder-Image.png" class="searchResult-logo">
+                        <img src="images\\resources\\Placeholder-Image.png" class="searchResult-logo" alt="${item.company} Logo">
                         <a href="/carpark/${item.id}">
                             <div class="searchResult-name"><strong>${item.name}</strong></div>
                             <div class="searchResult-location">${item.street}, ${item.suburb}, ${item.city}</div>
@@ -186,10 +186,11 @@ else if (path.includes("searchpage")) {
             const pagination = jsonified.pagination;
             console.log(pagination);
 
+            console.log(data);
             searchOutput.innerHTML = data.length >= 1
                 ? data.map(item =>
                     `<li>
-                        <img src="images\\resources\\Placeholder-Image.png" class="searchResult-logo">
+                        <img src="images\\resources\\Placeholder-Image.png" class="searchResult-logo" alt="${item.company} Logo">
                         <a href="/carpark/${item.id}">
                             <div class="searchResult-name"><strong>${item.name}</strong></div>
                             <div class="searchResult-location">${item.street}, ${item.suburb}, ${item.city}</div>
@@ -199,7 +200,7 @@ else if (path.includes("searchpage")) {
                     </li>`).join('')
                 : "<li>No matching results were found.</li>";
 
-            resultsCurrent.textContent = `${(pagination.pageNumber - 1) * pagination.pageLimit + 1}-${Math.min((pagination.pageNumber) * pagination.pageLimit, pagination.totalResults)}`;
+            resultsCurrent.textContent = `${(pagination.pageNumber - 1) * +pagination.pageLimit + 1}-${Math.min((pagination.pageNumber) * +pagination.pageLimit, pagination.totalResults)}`;
             resultsTotal.textContent = pagination.totalResults;
             pageCurrent.textContent = pagination.pageNumber;
             pageTotal.textContent = pagination.totalPages;
@@ -218,7 +219,7 @@ else if (path.includes("searchpage")) {
             locationInput.value = location;
             carparkNameInput.value = carparkName;
             companyInput.value = company;
-            limit.value = pageLimit;
+            limit.value = +pageLimit;
     }
         catch (error) {
             console.log(error);
@@ -234,6 +235,7 @@ else if (path.includes("carpark/")) {
 
     const desc_information = document.getElementsByClassName("desc-information")[0];
     const [descTitle, descLocation, shortDesc, , descCompany, descCapacity, descPrivate, descPricing] = desc_information.children;
+    const bookingButton = document.getElementById("bookCarpark");
 
     fetch(`/carpark-get/${carparkId}`)
         .then(response => {
@@ -247,10 +249,17 @@ else if (path.includes("carpark/")) {
             descCompany.textContent = `Managed By: ${data.company}`;
             descCapacity.textContent = `Current Free Spaces: ${data.free_capacity}, Total Capacity: ${data.capacity}`;
             descPrivate.textContent = Boolean(data.private) ? "Public Parking Available" : "Public Parking Unavailable";
-            descPricing.textContent = `Hourly Rate: ${data.hourly_rate}`;
+            descPricing.textContent = `Hourly Rate: $${data.hourly_rate.toFixed(2)}`;
+            if (data.free_capacity == 0) {
+                bookingButton.textContent = "Cannot book at this time.";
+                bookingButton.classList.add("greyed-out");
+            }
+            else {
+                bookingButton.textContent = "Book this carpark";
+            }
         })
         .catch(error => {
-            
+            descTitle.textContent = data.error;
         })
 }
 

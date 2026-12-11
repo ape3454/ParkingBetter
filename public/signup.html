@@ -53,7 +53,7 @@
         <div id="clientele" class="subnav-menu" hidden>
             <ul>
                 <li>
-                    <a href="/business" class="subnav-link">
+                    <a href="/" class="subnav-link">
                         <span class="subnav-label">Business</span>
                         <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                     </a>
@@ -78,9 +78,7 @@
         </div>
         <div id="history" class="subnav-menu" hidden>
             <h2>Last Carparks</h2>
-            <div id="history-list">
-                <!--shows the last few, insert using code-->
-            </div>
+            <ul id="historyList"></ul>
         </div>
         <div id="account" class="subnav-menu" hidden>
             <div id="account-signin" hidden>
@@ -136,7 +134,7 @@
                 <span id="formError"> </span>
             </div>
             <hr />
-            <form action="/signup" method="POST" id="signupForm">
+            <form id="signupForm">
                 <ul>
                     <li class="form-li">
                         <label for="fNameInput"><strong>First Name</strong><span class="form-required">*required</span></label>

@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
+    <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <meta http-equiv="Content-Security-Policy" content="script-src 'self';">
@@ -53,7 +54,7 @@
         <div id="clientele" class="subnav-menu" hidden>
             <ul>
                 <li>
-                    <a href="/business" class="subnav-link">
+                    <a href="/" class="subnav-link">
                         <span class="subnav-label">Business</span>
                         <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                     </a>
@@ -78,9 +79,7 @@
         </div>
         <div id="history" class="subnav-menu" hidden>
             <h2>Last Carparks</h2>
-            <div id="history-list">
-                <!--shows the last few, insert using code-->
-            </div>
+            <ul id="historyList"></ul>
         </div>
         <div id="account" class="subnav-menu" hidden>
             <div id="account-signin" hidden>
@@ -130,37 +129,43 @@
 
     <!-- Body -->
     <main>
-        <div>
-            <div class="general-desc">
-                <img class="desc-img" src="images\resources\carpark-pixabay-1.jpg" alt="Image of empty car park." />
-                <span class="desc-text">
-                    Australia's reliable partner in parking, where you can find the best carparks, most suited for your needs.
-                </span>
+        <div class="booking-page">
+            <div class="booking-desc">
+                <div class="page-buttons">
+                    <a href="/go-back">Go Back</a>
+                </div>
+                <div class="booking-content container">
+                    <div class="form-title">
+                        <h1>Book <span id="bookingName"></span></h1>
+                        <span id="formError"> </span>
+                    </div>
+                    <hr />
+                    <form action="/payment" method="POST" id="bookingForm">
+                        <ul>
+                            <li class="form-li">
+                                <label for="bookingEntryDate"><strong>Entry Date</strong><span class="form-required">*required</span></label>
+                                <input type="date" id="bookingEntryDate" name="bookingEntryDate" required />
+                                <label for="bookingEntryTime"><strong>Entry Time</strong><span class="form-required">*required</span></label>
+                                <input type="time" id="bookingEntryTime" name="bookingEntryTime" required />
+                            </li>
+                            <li class="form-li">
+                                <label for="bookingExitDate"><strong>Exit Date</strong><span class="form-required">*required</span></label>
+                                <input type="date" id="bookingExitDate" name="bookingExitDate" required />
+                                <label for="bookingExitTime"><strong>Exit Time</strong><span class="form-required">*required</span></label>
+                                <input type="time" id="bookingExitTime" name="bookingExitTime" required />
+                            </li>
+                            <li class="form-li">
+                                <label for="bookingRegistration"><strong>Vehicle Plate</strong><span class="form-required">*required</span></label>
+                                <input type="text" id="bookingRegistration" name="bookingRegistration" required />
+                                <label for="bookingRegistrationLocation"><strong>Vehicle Registration Location</strong><span class="form-required">*required</span></label>
+                                <input type="text" id="bookingRegistrationLocation" name="bookingRegistrationLocation" required />
+                            </li>
+                        </ul>
+                        <button type="submit">Confirm Booking</button>
+                    </form>
+                </div>
             </div>
-            <div class="landing-desc">
-                <ul class="desc-list">
-                    <li id="left-desc">
-                        <div class="container small-container">
-                            <div class="desc-cont-text">
-                                <span class="desc-text">
-                                    We're working with <strong>100+ companies across the world</strong> and collating it for you
-                                </span>
-                            </div>
-                            <img src="images\resources\Placeholder-Image.png" />
-                        </div>
-                    </li>
-                    <li id="right-desc">
-                        <div class="container small-container">
-                            <div class="desc-cont-text">
-                                <span class="desc-text">
-                                    We offer <strong>great deals</strong> and <strong>early bookings</strong> to the carpark <strong>you</strong> need
-                                </span>
-                            </div>
-                            <img src="images\resources\Placeholder-Image.png" />
-                        </div>
-                    </li>
-                </ul>
-            </div>
+            <img class="book-img" src="images\resources\carpark-pixabay-1.jpg" alt="Image of empty car park." />
         </div>
     </main>
 

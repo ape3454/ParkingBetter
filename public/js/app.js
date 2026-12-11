@@ -15,21 +15,78 @@ const path = window.location.pathname;
 const accSignin = document.getElementById("account-signin");
 const accProfile = document.getElementById("account-list");
 
+const historyButton = document.querySelector("[data-target=\"history\"]");
+const navHistoryList = document.getElementById("historyList");
+console.log(historyButton);
+console.log(navHistoryList);
+
 if (accSignin && accProfile) {
     accSignin.hidden = true;
     accProfile.hidden = true;
+    
+    async function searchNavHistory() {
+        try {
+            const response = await fetch("history-search");
+            const data = await response.json();
 
-    async function navbarAuth() {
+            navHistoryList.innerHTML = data.length >= 1
+                ? data.map(item =>
+                    `<li>
+                            <img src="images\\resources\\Placeholder-Image.png" class="searchResult-logo" alt="${item.company} Logo"/>
+                            <a href="/carpark/${item.id}">
+                            <div class="searchResult-name"><strong>${item.name}</strong></div>
+                            <div class="searchResult-location">${item.street}, ${item.suburb}, ${item.city}</div>
+                            </a>
+                        </li>`).join('')
+                : "<li><span class=\"subnav-label\">No recent carparks. </span><a href=\"/searchpage\" class=\"subnav-link\"><span class=\"subnav-label\">Start Searching for Carparks Now </span><img src=\"images\\sprites\\themedArrow.png\" class=\"goto-arrow\" alt=\"\" /></a></li>";
+        }
+        catch (error) {
+            console.log(error);
+            navHistoryList.innerHTML = "<li>Error reaching database.</li>";
+        }
+    }
+
+    async function navbarAuth(purpose) {
         try {
             const response = await fetch("auth-status");
             const data = await response.json();
             console.log(data);
 
-            if (data.signedIn) {
-                accProfile.hidden = false;
-            }
-            else {
-                accSignin.hidden = false;
+            switch (purpose) {
+                case "account":
+                    if (data.signedIn) {
+                        accProfile.hidden = false;
+                    }
+                    else {
+                        accSignin.hidden = false;
+                    }
+                    break;
+                case "history":
+                    console.log("right?");
+                    if (data.signedIn) {
+                        console.log("signedin");
+                        historyButton.addEventListener("click", searchNavHistory(), { once: true });
+                    }
+                    else {
+                        console.log("not yet");
+                        navHistoryList.innerHTML =
+                            `<li>
+                                <span class="subnav-label">You are not signed in.</span>
+                                <a href="/login" class="subnav-link">
+                                    <span class="subnav-label">Log In</span>
+                                    <img src="images\\sprites\\themedArrow.png" class="goto-arrow" alt="" />
+                                </a>,
+                                <a href="/signup" class="subnav-link">
+                                    <span class="subnav-label">Sign Up</span>
+                                    <img src="images\\sprites\\themedArrow.png" class="goto-arrow" alt="" />
+                                </a>, or
+                                <a href="/searchpage" class="subnav-link">
+                                    <span class="subnav-label">Start Searching for Carparks Now</span>
+                                    <img src="images\\sprites\\themedArrow.png" class="goto-arrow" alt="" />
+                                </a>
+                            </li>`
+                    }
+                    break;
             }
         }
         catch (err) {
@@ -37,7 +94,33 @@ if (accSignin && accProfile) {
         }
     }
 
-    navbarAuth();
+    navbarAuth("account");
+
+    if (navHistoryList) { navbarAuth("history"); }
+}
+
+const businessLink = document.getElementById("businessNavLink");
+const publicLink = document.getElementById("publicNavLink");
+
+if (businessLink && publicLink) {
+    async function businessAuth() {
+        try {
+            const response = await fetch("business-auth-status");
+            const data = await response.json();
+
+            if (data.signedIn) {
+                businessLink.href = "/business";
+            }
+            else {
+                businessLink.href = "/authentication";
+            }
+        }
+        catch (err) {
+            console.log("Failed to authenticate session,", err);
+        }
+    }
+
+    businessAuth();
 }
 
 const navWrapper = document.getElementById("topnav");
@@ -71,6 +154,7 @@ navButtons.forEach(button => {
     });
 });
 
+
 /* Basic Search Up */
 if (path.includes("index") || path === "/") {
     const searchInput = document.getElementById("searchInput");
@@ -97,7 +181,7 @@ if (path.includes("index") || path === "/") {
             searchOutput.innerHTML = data.length >= 1
                 ? data.slice(0, limit).map(item =>
                     `<li>
-                        <img src="images\\resources\\Placeholder-Image.png" class="searchResult-logo" alt="${item.company} Logo">
+                        <img src="images\\resources\\Placeholder-Image.png" class="searchResult-logo" alt="${item.company} Logo" />
                         <a href="/carpark/${item.id}">
                             <div class="searchResult-name"><strong>${item.name}</strong></div>
                             <div class="searchResult-location">${item.street}, ${item.suburb}, ${item.city}</div>
@@ -190,7 +274,7 @@ else if (path.includes("searchpage")) {
             searchOutput.innerHTML = data.length >= 1
                 ? data.map(item =>
                     `<li>
-                        <img src="images\\resources\\Placeholder-Image.png" class="searchResult-logo" alt="${item.company} Logo">
+                        <img src="images\\resources\\Placeholder-Image.png" class="searchResult-logo" alt="${item.company} Logo" />
                         <a href="/carpark/${item.id}">
                             <div class="searchResult-name"><strong>${item.name}</strong></div>
                             <div class="searchResult-location">${item.street}, ${item.suburb}, ${item.city}</div>
@@ -256,11 +340,47 @@ else if (path.includes("carpark/")) {
             }
             else {
                 bookingButton.textContent = "Book this carpark";
+                bookingButton.addEventListener("click", () => {
+                    window.location.href = `booking/${data.id}`;
+                })
             }
         })
         .catch(error => {
             descTitle.textContent = data.error;
         })
+}
+
+/* Booking Selection */
+else if (path.includes("booking")) {
+    const form = document.getElementById("bookingForm");
+    const errorMessage = document.getElementById("formError");
+
+    form.addEventListener("submit", function(e)  {
+        errorMessage.textContent = ' ';
+        const data = Object.fromEntries(new FormData(form));
+
+        sessionStorage.setItem("formData", JSON.stringify(data));
+    })
+}
+
+/* Booking Payment */
+else if (path.includes("payment")) {
+    /*
+    const paymentForm = document.getElementById("paymentForm");
+    const bookingForm = JSON.parse(sessionStorage.getItem("formData"));
+
+    for (const [key, value] of Object.entries(bookingForm)) {
+        const hiddenInput = document.createElement("input");
+        hiddenInput.type = "hidden";
+        hiddenInput.name = key;
+        hiddenInput.value = value;
+        form.appendChild(hiddenInput);
+    }
+
+    form.addEventListener("submit", () => {
+        */sessionStorage.removeItem("formData");/*
+    })
+    */
 }
 
 /* Login and Sign Up */
@@ -274,7 +394,7 @@ else if (path.includes("login") || path.includes("signup")) {
         e.preventDefault();
         errorMessage.textContent = ' ';
         const data = Object.fromEntries(new FormData(form).entries());
-        const response = await fetch(`/${signForm ? "signup" : "login" }`, {
+        const response = await fetch(`/${signForm ? "signup" : "login"}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data)

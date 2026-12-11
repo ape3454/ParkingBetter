@@ -30,6 +30,8 @@ app.use(
     /* session attributes : {
         userId : { integer, id of user in database },
         name : { array<string> [first name in database, last name in database] }, 
+        companyId : { integer, id of company in database },
+        carparkId : { integer, id of carpark in database },
         } */
 );
 
@@ -51,6 +53,20 @@ app.get("/auth-status", (req, res) => {
         signedIn: signedin,
         name: signedin ? req.session.name : null,
     })
+})
+
+app.get("/business-auth-status", (req, res) => {
+    const signedin = Boolean(req.session.companyId);
+    console.log(req.session.companyId, req.session.carparkId);
+    res.json({
+        signedIn: signedin,
+        identity: signedin ? req.session.carparkId : null,
+    })
+})
+
+app.get("/authentication", (req, res) => {
+    res.redirect("/");
+    console.log("Business 'Authentication' page not yet implemented.")
 })
 
 app.get("/search", (req, res) => {
@@ -81,8 +97,8 @@ app.get("/search-advanced", (req, res) => {
     console.log(req.query, "this query");
     
     try {
-        const query = `SELECT * FROM carparks WHERE name LIKE ? AND (street LIKE ? OR suburb LIKE ? OR city LIKE ?) AND company LIKE ? AND capacity BETWEEN ? AND ?  ORDER BY free_capacity DESC`
-        const params = [`%${carparkName}%`, `%${location}%`, `%${location}%`, `%${location}%`, `%${company}%`, `${Math.min(+capacity1, +capacity2)}`, `${Math.max(+capacity1, +capacity2)}`]
+        const query = `SELECT * FROM carparks WHERE name LIKE ? AND (street LIKE ? OR suburb LIKE ? OR city LIKE ?) AND company LIKE ? AND capacity BETWEEN ? AND ? ORDER BY free_capacity DESC`;
+        const params = [`%${carparkName}%`, `%${location}%`, `%${location}%`, `%${location}%`, `%${company}%`, `${Math.min(+capacity1, +capacity2)}`, `${Math.max(+capacity1, +capacity2)}`];
         
         console.log(query, params);
 
@@ -115,8 +131,32 @@ app.get("/search-advanced", (req, res) => {
     }
 })
 
+app.get("/history-search", (req, res) => {
+    const userId = req.session.userId;
+
+    try {
+        const query = `SELECT * FROM bookings WHERE user_id = ? ORDER BY MIN(ABS(booked_time - unixepoch("now")), ABS(book_until - unixepoch("now"))) ASC LIMIT 3`;
+        const params = [userId];
+
+        const all = db.all(query, params, (err, rows) => {
+            if (err) {
+                return res.status(500).json({ error: err.message });
+            }
+            res.json(rows);
+        })
+    }
+    catch (error) {
+        res.status(500).json({ error: "Server error." });
+        console.log(error);
+    }
+})
+
 app.get("/carpark/:id", (req, res) => {
     res.sendFile(path.join(__dirname, "public/carpark.html"))
+})
+
+app.get("/booking/:id", (req, res) => {
+    res.sendFile(path.join(__dirname, "public/booking.html"))
 })
 
 app.get("/go-back", (req, res) => {
@@ -128,8 +168,7 @@ app.use(express.static(path.join(__dirname, "public"), { extensions: ['html'] })
 
 app.get("/carpark-get/:id", (req, res) => {
     const query = `SELECT * FROM carparks WHERE id = ?`;
-    const params = [req.params.id]
-    console.log(query, params, "heloooooo")
+    const params = [req.params.id];
 
     db.get(query, params, (err, row) => {
         if (err) {
@@ -140,6 +179,14 @@ app.get("/carpark-get/:id", (req, res) => {
         }
         res.json(row);
     })
+})
+
+app.post("/payment", (req, res) => {
+    res.redirect("/payment");
+})
+
+app.post("/book-pay", async (req, res) => {
+    /* Retrieve form values, and insert into 'bookings' database */
 })
 
 app.post("/signup", async (req, res) => {

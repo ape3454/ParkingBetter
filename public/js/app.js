@@ -56,6 +56,28 @@ if (accSignin && accProfile) {
                 case "account":
                     if (data.signedIn) {
                         accProfile.hidden = false;
+
+                        const signoutButton = document.getElementById("logoutButton");
+                        signoutButton.addEventListener("click", async () => {
+                            try {
+                                const response = await fetch("/logout", {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/json"
+                                    }
+                                })
+
+                                if (response.ok) {
+                                    window.location.href = "login";
+                                }
+                                else {
+                                    console.log("Logout Failed");
+                                }
+                            }
+                            catch {
+                                console.log("Network error during logout:", error);
+                            }
+                        })
                     }
                     else {
                         accSignin.hidden = false;
@@ -154,6 +176,11 @@ navButtons.forEach(button => {
     });
 });
 
+function Uint8ArrayToHTMLImage(uint8array, mimeType) {
+    const blob = new Blob([uint8array], { type: mimeType });
+    const imgURL = URL.createObjectURL(blob);
+    return imgURL;
+}
 
 /* Basic Search Up */
 if (path.includes("index") || path === "/") {
@@ -177,17 +204,21 @@ if (path.includes("index") || path === "/") {
             const response = await fetch(`search?q=${encodeURIComponent(query)}&searchBy=${encodeURIComponent(category)}`, { cache: "no-store" });
             const data = await response.json();
             data.sort((a, b) => a.name.localeCompare(b.name));
+            const imgUrl = data.logo && data.logo_mime_type ? Uint8ArrayToHTMLImage(data.logo, data.logo_mime_type) : "images\\resources\\Placeholder-Image.png";
 
             searchOutput.innerHTML = data.length >= 1
                 ? data.slice(0, limit).map(item =>
                     `<li>
-                        <img src="images\\resources\\Placeholder-Image.png" class="searchResult-logo" alt="${item.company} Logo" />
+                        <img src="${imgUrl}" class="searchResult-logo" alt="${item.company} Logo" />
                         <a href="/carpark/${item.id}">
                             <div class="searchResult-name"><strong>${item.name}</strong></div>
                             <div class="searchResult-location">${item.street}, ${item.suburb}, ${item.city}</div>
                         </a>
                     </li>`).join('')
                 : "<li>No matching results were found.</li>";
+            searchOutput.onload = () => {
+                URL.revokeObjectURL(imgUrl);
+            }
         }
         catch (error) {
             console.error("Search Error:", error);
@@ -268,13 +299,14 @@ else if (path.includes("searchpage")) {
             const jsonified = await response.json();
             const data = jsonified.results;
             const pagination = jsonified.pagination;
+            const imgUrl = data.logo && data.logo_mime_type ? Uint8ArrayToHTMLImage(data.logo, data.logo_mime_type) : "images\\resources\\Placeholder-Image.png";
             console.log(pagination);
 
             console.log(data);
             searchOutput.innerHTML = data.length >= 1
                 ? data.map(item =>
                     `<li>
-                        <img src="images\\resources\\Placeholder-Image.png" class="searchResult-logo" alt="${item.company} Logo" />
+                        <img src="${imgUrl}" class="searchResult-logo" alt="${item.company} Logo" />
                         <a href="/carpark/${item.id}">
                             <div class="searchResult-name"><strong>${item.name}</strong></div>
                             <div class="searchResult-location">${item.street}, ${item.suburb}, ${item.city}</div>
@@ -402,11 +434,60 @@ else if (path.includes("login") || path.includes("signup")) {
         const result = await response.json();
 
         if (!response.ok) {
-            errorMessage.textContent = `*${result.error}`
+            errorMessage.textContent = `*${result.error}`;
         }
         else {
             window.location.href = result.redirectUrl;
         }
     })
 
+}
+
+/* Profile */
+else if (path.includes("profile")) {
+    const form = document.getElementById("profileForm");
+    const errorMessage = document.getElementById("formError");
+
+    const fName = document.getElementById("fNameChange");
+    const lName = document.getElementById("lNameChange");
+    const phone = document.getElementById("phoneChange");
+    const email = document.getElementById("emailChange");
+
+    const oldPass = document.getElementById("passOldInput");
+    const newPass = document.getElementById("passChangeInput");
+    const confNewPass = document.getElementById("passChangeConf");
+
+    window.addEventListener("DOMContentLoaded", async () => {
+        const response = await fetch("/loadUserProfile");
+        const data = await response.json();
+
+        fName.value = data.first_name;
+        lName.value = data.last_name;
+        phone.value = data.phone;
+        email.value = data.email;
+
+        if (sessionStorage.getItem("accountUpdated")) {
+            errorMessage.textContent = sessionStorage.getItem("accountUpdated");
+            sessionStorage.removeItem("accountUpdated");
+        }
+    });
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorMessage.textContent = ' ';
+        const data = Object.fromEntries(new FormData(form).entries());
+        const response = await fetch("/updateDetails", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            errorMessage.textContent = `*${result.error}`;
+        }
+        else {
+            sessionStorage.setItem("accountUpdated", result.message);
+            window.location.reload();
+        }
+    });
 }

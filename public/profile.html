@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self';">
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Parking Better</title> <!-- Change title to be different pages -->
+    <meta name="description" content="Landing page of Parking Better with search bar for searching carparks." />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/x-icon" href="images/favicon.png">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav id="prim-nav">
+        <ul id="topnav">
+            <li id="logo">
+                <a href="/" class="nav-btn">
+                    <img class="logo-img" src="images\logo.png" alt="Parking Better site logo." />
+                </a>
+            </li>
+            <li>
+                <button class="nav-btn" data-target="clientele">
+                    <img src="images\sprites\themedArrow.png" alt="">
+                    <span class="nav-label">PARKING BETTER</span>
+                </button>
+            </li>
+            <li>
+                <button class="nav-btn" data-target="searchup">
+                    <img src="images\sprites\themedArrow.png" alt="">
+                    <span class="nav-label">FIND PARKING</span>
+                </button>
+            </li>
+            <li>
+                <button class="nav-btn" data-target="history">
+                    <img src="images\sprites\themedArrow.png" alt="">
+                    <span class="nav-label">RECENT CARPARKS</span>
+                </button>
+            </li>
+            <li>
+                <button class="nav-btn" data-target="account">
+                    <img src="images\sprites\themedArrow.png" alt="">
+                    <span class="nav-label">ACCOUNT</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Subnav -->
+    <div id="subnav-wrapper">
+        <div id="clientele" class="subnav-menu" hidden>
+            <ul>
+                <li>
+                    <a href="/" class="subnav-link" id="businessNavLink">
+                        <span class="subnav-label">Business</span>
+                        <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
+                    </a>
+                </li>
+                <li>
+                    <a href="/" class="subnav-link" id="publicNavLink">
+                        <span class="subnav-label">Public</span>
+                        <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div id="searchup" class="subnav-menu" hidden>
+            <ul>
+                <li>
+                    <a href="/searchpage" class="subnav-link">
+                        <span class="subnav-label">Find Parking</span> <!--later replace with form that reroutes to search.html-->
+                        <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div id="history" class="subnav-menu" hidden>
+            <h2>Last Carparks</h2>
+            <ul id="historyList"></ul>
+        </div>
+        <div id="account" class="subnav-menu" hidden>
+            <div id="account-signin" hidden>
+                <ul>
+                    <li>
+                        <a href="/signup" class="subnav-link">
+                            <span class="subnav-label">Sign Up</span>
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/login" class="subnav-link">
+                            <span class="subnav-label">Log In</span>
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div id="account-list" hidden>
+                <h2 class="subnav-label" id="account-heading">Account</h2>
+                <ul>
+                    <li id="profile" class="account-li">
+                        <a href="/profile" class="subnav-link">
+                            <span>Go To Profile</span>
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
+                        </a>
+                    </li>
+                    <li id="membership" class="account-li" hidden>
+                        <a></a>
+                    </li>
+                    <li id="activeHistory" class="account-li" hidden>
+                        <a href="my-carparks" class="subnav-link">
+                            <span>Booked Carparks</span>
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
+                        </a>
+                    </li>
+                    <li id="savedCarparks" hidden>
+                        <a href="saved-carparks" class="subnav-link">
+                            <span>Saved Carparks</span>
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
+                        </a>
+                    </li>
+                    <li id="logout" class="account-li">
+                        <a href="login" id="logoutButton" class="subnav-link">
+                            <span>Log Out</span>
+                            <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Body -->
+    <main>
+        <div class="profile-page">
+            <section class="container" id="profileEdit">
+                <div class="form-title">
+                    <h1>Change Details</h1>
+                    <span id="formError"> </span>
+                </div>
+                <hr />
+                <form id="profileForm">
+                    <ul>
+                        <li class="form-li">
+                            <label for="fNameChange"><strong>First Name</strong><span class="form-required">*required</span></label>
+                            <input type="text" id="fNameChange" name="fName" placeholder="Change First Name" required />
+                        </li>
+                        <li class="form-li">
+                            <label for="lNameChange"><strong>Last Name</strong><span class="form-required">*required</span></label>
+                            <input type="text" id="lNameChange" name="lName" placeholder="Change Last Name" required />
+                        </li>
+                        <li class="form-li">
+                            <label for="phoneChange"><strong>Phone Number</strong><span class="form-required">*required</span></label>
+                            <input type="text" id="phoneChange" name="phone" placeholder="Change Phone Number" required />
+                        </li>
+                        <li class="form-li">
+                            <label for="emailChange"><strong>Email Address</strong></label>
+                            <input type="text" id="emailChange" name="email" placeholder="Change Email Address" required />
+                        </li>
+                        <li class="form-li" id="passwordChange">
+                            <ul class="container" id="passChangeContainer">
+                                <li class="form-li">
+                                    <label for="passOldInput"><strong>Enter Old Password</strong><span class="form-required">*required</span></label>
+                                    <input type="password" id="passOldInput" name="oldPassword" placeholder="Enter Old Password" />
+                                </li>
+                                <li class="form-li">
+                                    <label for="passChangeInput"><strong>Enter New Password</strong><span class="form-required">*required</span></label>
+                                    <input type="password" id="passChangeInput" name="newPassword" placeholder="Enter New Password" />
+                                </li>
+                                <li class="form-li">
+                                    <label for="passChangeConf"><strong>Confirm Password</strong><span class="form-required">*required</span></label>
+                                    <input type="password" id="passChangeConf" name="newPasswordConf" placeholder="Re-enter New Password" />
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <button type="submit">Update Details</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <ul class="footer-container">
+            <li>
+                <ul>
+                    <li>
+                        <a href="/" aria-current="page" class="">
+                            <img class="logo-img" src="images\logo.png" alt="Parking Better site logo." />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/about" class="footer-link">
+                            <span>About</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li hidden>
+                <ul>
+                    <li>
+                        <a href="/" aria-current="page" class="">
+                            <img src="images\logo.png" alt="Parking Better site logo." />
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/about" class="footer-link">
+                            <span>About</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+        <span>ParkingBetter.com©, sponsored by PbP Corp. (LeadPipe Corporation) </span>
+    </footer>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

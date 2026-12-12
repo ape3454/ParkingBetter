@@ -69,6 +69,17 @@ app.get("/authentication", (req, res) => {
     console.log("Business 'Authentication' page not yet implemented.")
 })
 
+app.get("/loadUserProfile", (req, res) => {
+    const query = `SELECT first_name, last_name, phone, email FROM users_public WHERE id = ?`;
+    const params = [req.session.userId];
+    db.get(query, params, async (err, user) => {
+        if (err) {
+            return res.status(500).json({ error: "Could not reach database" });
+        }
+        res.json(user);
+    })
+})
+
 app.get("/search", (req, res) => {
     const searchQuery = (req.query.q || '').trim();
     const typeQuery = (req.query.searchBy);
@@ -77,12 +88,12 @@ app.get("/search", (req, res) => {
     let params;
 
     if (typeQuery == "location") {
-        query = `SELECT * FROM carparks WHERE street LIKE ? OR suburb LIKE ? OR city LIKE ? ORDER BY name ASC LIMIT 15`;
+        query = `SELECT p.*, c.logo, c.logo_mime_type FROM carparks AS p LEFT JOIN companies AS c ON c.company_id = p.company_id WHERE p.street LIKE ? OR p.suburb LIKE ? OR p.city LIKE ? ORDER BY p.name ASC LIMIT 15`;
         params = [`%${searchQuery}%`, `%${searchQuery}%`, `%${searchQuery}%`];
     }
     else {
-        query = `SELECT * FROM carparks WHERE ${typeQuery} LIKE ? ORDER BY name ASC LIMIT 15`;
-        params = [`%${searchQuery}%`]
+        query = `SELECT p.*, c.logo, c.logo_mime_type FROM carparks AS p LEFT JOIN companies AS c ON c.company_id = p.company_id WHERE p.${typeQuery} LIKE ? ORDER BY name ASC LIMIT 15`;
+        params = [`%${searchQuery}%`];
     }
     const all = db.all(query, params, (err, rows) => {
         if (err) {
@@ -97,7 +108,7 @@ app.get("/search-advanced", (req, res) => {
     console.log(req.query, "this query");
     
     try {
-        const query = `SELECT * FROM carparks WHERE name LIKE ? AND (street LIKE ? OR suburb LIKE ? OR city LIKE ?) AND company LIKE ? AND capacity BETWEEN ? AND ? ORDER BY free_capacity DESC`;
+        const query = `SELECT p.*, c.logo, c.logo_mime_type FROM carparks AS p LEFT JOIN companies AS c ON c.company_id = p.company_id WHERE p.name LIKE ? AND (p.street LIKE ? OR p.suburb LIKE ? OR p.city LIKE ?) AND p.company LIKE ? AND p.capacity BETWEEN ? AND ? ORDER BY p.free_capacity DESC`;
         const params = [`%${carparkName}%`, `%${location}%`, `%${location}%`, `%${location}%`, `%${company}%`, `${Math.min(+capacity1, +capacity2)}`, `${Math.max(+capacity1, +capacity2)}`];
         
         console.log(query, params);
@@ -256,9 +267,80 @@ app.post("/login", (req, res) => {
     });
 });
 
+app.post("/updateDetails", async (req, res) => {
+    const { fName, lName, phone, email, oldPassword, newPassword, newPasswordConf } = req.body;
+    if (!fName || !lName || !phone) {
+        return res.status(400).json({ error: "First name, Last name, and Phone are required." });
+    }
+    const user = req.session.userId;
+
+    var updateQuery = `UPDATE users_public SET first_name = ?, last_name = ?, phone = ?, email = ?`;
+    var updateParams = [fName, lName, phone, email];
+
+    if (oldPassword || newPassword || newPasswordConf) {
+        if (!oldPassword || !newPassword || !newPasswordConf) {
+            return res.status(400).json({ error: "The previous password and new password are required." });
+        }
+        else if (newPassword != newPasswordConf) {
+            return res.status(400).json({ error: "The new passwords must match." });
+        }
+
+        const retrieveQuery = `SELECT password FROM users_public WHERE id = ?`;
+        const retrieveParams = [user];
+        
+        try {
+            const user = await new Promise((resolve, reject) => {
+                db.get(retrieveQuery, retrieveParams, (err, user) => {
+                    if (err) reject(err);
+                    else resolve(user);
+                });
+            });
+
+            if (!(await bcrypt.compare(oldPassword, user.password))) {
+                return res.status(401).json({ error: "Old password is incorrect." });
+            }
+
+            const hashedNewPassword = await bcrypt.hash(newPassword, 10);
+            updateQuery += `, password = ?`;
+            updateParams.push(hashedNewPassword);
+        }
+        catch (err) {
+            return res.status(500).json({ error: "Server error. Please try again." });
+        }
+        console.log("about to happen");
+        console.log("happened");
+    }
+
+    updateQuery += ` WHERE id = ?`;
+    updateParams.push(user);
+    console.log("another happeninng");
+    db.run(updateQuery, updateParams, function (err) {
+        if (err) {
+            console.log(err);
+            if (err.message.includes("UNIQUE constraint failed")) {
+                const match = err.message.match(/UNIQUE constraint failed:\s*(.+)/);
+                if (match) {
+                    const errored = match[1].split(',').map(col => col.trim().split('.').pop());
+                    return res.status(400).json({ error: `${errored.join(", ")} already linked to an account.` });
+                }
+            }
+            else {
+                return res.status(400).json({ error: err });
+            }
+        }
+        req.session.name = [fName, lName];
+        console.log("another finished");
+        res.json({ message: "Details updated" })
+    });
+});
+
 app.post("/logout", (req, res) => {
-    req.session.destroy(() => {
-        res.redirect('/');
+    req.session.destroy((err) => {
+        if (err) {
+            return res.status(500).json({ message: "Could not log out" });
+        }
+        res.clearCookie("connect.sid")
+        res.status(200).json({ message: "Logged out successfully" });
     });
 });
 

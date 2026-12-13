@@ -6,6 +6,10 @@
 
 */
 
+/*
+    query = `SELECT company_id, COUNT(id) from carparks GROUP BY company_id ORDER BY company_id ASC`;
+*/
+
 const sqlite3 = require("sqlite3").verbose();
 const db = new sqlite3.Database("database/data_source.db");
 
@@ -37,7 +41,7 @@ app.use(
 
 function requireAuth(req, res, next) {
     if (!req.session.userId) {
-        return res.redirect("/login.html");
+        return res.redirect("/login");
     }
     next();
 }
@@ -70,8 +74,8 @@ app.get("/authentication", (req, res) => {
 })
 
 app.get("/loadUserProfile", (req, res) => {
-    const query = `SELECT first_name, last_name, phone, email FROM users_public WHERE id = ?`;
-    const params = [req.session.userId];
+        const query = `SELECT first_name, last_name, phone, email FROM users_public WHERE id = ?`;
+        const params = [req.session.userId];
     db.get(query, params, async (err, user) => {
         if (err) {
             return res.status(500).json({ error: "Could not reach database" });
@@ -179,7 +183,11 @@ app.get("/go-back", (req, res) => {
     res.redirect(previousPage);
 })
 
-app.use(express.static(path.join(__dirname, "public"), { extensions: ['html'] }));
+app.use(express.static(path.join(__dirname, "public"), {
+    extensions: ['html'],
+    maxAge: "1y",
+    immutable: true,
+}));
 
 app.get("/carpark-get/:id", (req, res) => {
     const query = `SELECT * FROM carparks WHERE id = ?`;

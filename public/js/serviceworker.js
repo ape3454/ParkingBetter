@@ -1,4 +1,5 @@
 const assets = [
+  "/",
   "index.html",
   "css/style.css",
   "js/app.js",
@@ -10,14 +11,25 @@ const assets = [
   "icons/icon-512x512.png",
   "icons/desktop_screenshot.png",
   "icons/mobile_screenshot.png",
+  "/fonts/Asimovian/Asimovian-Regular.ttf",
+  "/fonts/Roboto_Slab/static/RobotoSlab-Black.ttf",
+  "/fonts/Roboto_Slab/static/RobotoSlab-Bold.ttf",
+  "/fonts/Roboto_Slab/static/RobotoSlab-ExtraBold.ttf",
+  "/fonts/Roboto_Slab/static/RobotoSlab-ExtraLight.ttf",
+  "/fonts/Roboto_Slab/static/RobotoSlab-Light.ttf",
+  "/fonts/Roboto_Slab/static/RobotoSlab-Medium.ttf",
+  "/fonts/Roboto_Slab/static/RobotoSlab-Regular.ttf",
+  "/fonts/Roboto_Slab/static/RobotoSlab-SemiBold.ttf",
+  "/fonts/Roboto_Slab/static/RobotoSlab-Thin.ttf",
+  "/fonts/Roboto_Slab/RobotoSlab-VariableFont_wght.ttf",
 ];
 
-const CATALOGUE_ASSETS = "catalogue-assets";
+const CACHE_NAME = "cache-v2"
 
 self.addEventListener("install", (installEvt) => {
   installEvt.waitUntil(
     caches
-      .open(CATALOGUE_ASSETS)
+      .open(CACHE_NAME)
       .then((cache) => {
         console.log(cache);
         return cache.addAll(assets);
@@ -36,7 +48,7 @@ self.addEventListener("activate", function (evt) {
       .then((keyList) => {
         return Promise.all(
           keyList.map((key) => {
-            if (key !== CATALOGUE_ASSETS) {
+            if (key !== CACHE_NAME) {
               console.log("Removed old cache from", key);
               return caches.delete(key);
             }
@@ -51,7 +63,7 @@ self.addEventListener("fetch", function (evt) {
   if (evt.request.method !== "GET" || evt.request.url.includes("/search")) { return; }
   evt.respondWith(
     fetch(evt.request).catch(() => {
-      return caches.open(CATALOGUE_ASSETS).then((cache) => {
+      return caches.open(CACHE_NAME).then((cache) => {
         return cache.match(evt.request);
       });
     })

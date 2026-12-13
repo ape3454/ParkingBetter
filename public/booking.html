@@ -8,7 +8,9 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <meta http-equiv="Content-Security-Policy" content="script-src 'self';">
     <link rel="stylesheet" href="css/style.css" />
-    <title>Parking Better</title> <!-- Change title to be different pages -->
+    <title>Booking - Parking Better</title>
+    <meta name="description" content="Booking page with entry and exit, date and time, vehicle registration, as well as a booking button." />
+    <script src="js/app.js" defer></script>
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" type="image/x-icon" href="images/favicon.png">
 </head>
@@ -19,7 +21,7 @@
         <ul id="topnav">
             <li id="logo">
                 <a href="/" class="nav-btn">
-                    <img class="logo-img" src="images\logo.png" alt="Parking Better site logo." />
+                    <img class="logo-img" src="images\logo.png" alt="Parking Better site logo." fetchpriority="high" />
                 </a>
             </li>
             <li>
@@ -71,7 +73,7 @@
             <ul>
                 <li>
                     <a href="/searchpage" class="subnav-link">
-                        <span class="subnav-label">Find Parking</span> <!--later replace with form that reroutes to search.html-->
+                        <span class="subnav-label">Find Parking</span>
                         <img src="images\sprites\themedArrow.png" class="goto-arrow" alt="" />
                     </a>
                 </li>
@@ -171,7 +173,7 @@
                     </form>
                 </div>
             </div>
-            <img class="book-img" src="images\resources\carpark-pixabay-1.jpg" alt="Image of empty car park." />
+            <img class="book-img" src="images\resources\carpark-pixabay-1.jpg" alt="Image of empty car park." fetchpriority="high" />
         </div>
     </main>
 
@@ -182,7 +184,7 @@
                 <ul>
                     <li>
                         <a href="/" aria-current="page" class="">
-                            <img class="logo-img" src="images\logo.png" alt="Parking Better site logo." />
+                            <img class="logo-img" src="images\logo.png" alt="Parking Better site logo." fetchpriority="high" />
                         </a>
                     </li>
                     <li>
@@ -209,7 +211,7 @@
         </ul>
         <span>ParkingBetter.com©, sponsored by PbP Corp. (LeadPipe Corporation) </span>
     </footer>
-    <script src="js/app.js"></script>
+    
 </body>
 
 </html>

@@ -225,19 +225,21 @@ if (path.includes("index") || path === "/") {
         }
     }
 
-    searchDatabase('', typeInput.value);
+    window.addEventListener("DOMContentLoaded", async () => {
+        searchDatabase('', typeInput.value);
 
-    searchInput.addEventListener("input", (e) => {
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => {
-            searchDatabase(e.target.value.trim(), typeInput.value);
-        }, 250);
-    });
-    typeInput.addEventListener("input", (e) => {
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => {
-            searchDatabase(searchInput.value.trim(), e.target.value);
-        }, 250);
+        searchInput.addEventListener("input", (e) => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                searchDatabase(e.target.value.trim(), typeInput.value);
+            }, 250);
+        });
+        typeInput.addEventListener("input", (e) => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                searchDatabase(searchInput.value.trim(), e.target.value);
+            }, 250);
+        });
     });
 }
 

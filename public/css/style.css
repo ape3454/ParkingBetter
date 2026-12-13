@@ -1,11 +1,23 @@
-@import url("https://fonts.googleapis.com/css?family=Nunito:400,700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Asimovian&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Asimovian&family=Roboto+Slab:wght@100..900&display=swap");
+@font-face {
+    font-family: "Asimovian";
+    src: url("/fonts/Asimovian/Asimovian-Regular.ttf") format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Roboto Slab";
+    src: url("/fonts/Roboto_Slab/RobotoSlab-VariableFont_wght.ttf") format('truetype');
+    font-style: normal;
+    font-weight: 350;
+    font-display: swap;
+}
 
 :root {
 --divider-color: #027ca7;
 --notice-color: #b6001b;
---asimovian-regular: normal 400 1rem "Asimovian", "sans-serif";
+--asimovian-regular: normal 400 1rem "Asimovian", sans-serif;
 --roboto-slab: normal 400 1rem "Roboto Slab", serif;
 }
 
@@ -53,7 +65,8 @@
         font: var(--asimovian-regular);
     }
     .logo-img {
-        width: 100px;
+        max-width: 100px;
+        height: auto;
     }
     nav button.nav-btn img {
         height: 16px;
@@ -139,7 +152,7 @@
 /* Template */
     body {
         background: #fdfdfd;
-        font-family: "Nunito", sans-serif;
+        font-family: var(--roboto-slab);
         font-size: 1rem;
         min-height: 100dvh;
         display: flex;

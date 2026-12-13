@@ -1,3 +1,23 @@
+# README.md
+1. This project was developed significantly using the template below. However, it was coded in Visual Studio Full IDE, so VSCode aspects of the template are not present in this project.
+2. ## To run the website:
+   1. Download the ZIP file by pressing Code >> Download ZIP
+   2. Extract the ZIP file
+   3. Run index.js through:
+      - Terminal/Powershell:
+        1. Navigate to the ParkingBetter folder
+        2. Run "npm install" and wait for it to finish installing packages
+        3. Run "node index.js"
+      - Visual Studio/Visual Studio Code:
+        1. Open the ParkingBetter folder
+        2. Open Developer Powershell or Developer Command Prompt
+        3. Run "npm install" and wait for it to finish installing packages
+        4. Run "node index.js"
+       
+Access the website by going to http://localhost:3454/ or http://127.0.0.1:3454 in your local browser.
+
+# NodeJS_PWA_Programming_For_The_Web_Task_Source README.md file:
+
 # INTRODUCTION TO node.JS AND PROGRESSIVE WEB APPS TUTORIAL
 
 This guided tutorial will introduce HSC Software Engineering to the basics of developing websites with the [node.JS framework](https://nodejs.org/en). The tutorial has been specifically designed for requirements in the [NESA Software Engineering Syllabus](https://curriculum.nsw.edu.au/learning-areas/tas/software-engineering-11-12-2022/content/n12/fa6aab137e) and for students in NSW Department of Education schools using eT4L computers.

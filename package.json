@@ -1,14 +1,14 @@
 {
-  "name": "programming_for_the_web_task_source",
+  "name": "Parking Better",
   "version": "1.0.0",
-  "description": "A demo Node.JS Progressive Web Application with a SQLite backend.",
+  "description": "PWA project from programming_for_the_web_task_source template.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node index.js"
   },
   "keywords": [],
-  "author": "Ben Jones",
+  "author": "Kai Chen, Ben Jones",
   "license": "CC-BY-NC-SA-4.0",
   "dependencies": {
     "bcrypt": "^6.0.0",

@@ -80,6 +80,10 @@ app.get("/loadUserProfile", (req, res) => {
     })
 })
 
+app.get("/profile", requireAuth, (req, res, next) => {
+    next();
+})
+
 app.get("/search", (req, res) => {
     const searchQuery = (req.query.q || '').trim();
     const typeQuery = (req.query.searchBy);

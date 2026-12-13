@@ -455,7 +455,7 @@
         margin-left: 15px;
     }
 
-    div.login-container, div.signup-container, #passInputContainer {
+    div.login-container, div.signup-container, div.profile-page, #passInputContainer, #passChangeContainer {
         width: 80%;
         max-width: 50rem;
         justify-self: center;
@@ -469,10 +469,10 @@
         font-size: 0.5rem;
         vertical-align: super;
     }
-    :where(.login-container, .signup-container) form {
+    :where(.login-container, .signup-container, .profile-page) form {
         margin: 1rem auto;
     }
-    :where(.login-container, .signup-container) ul {
+    :where(.login-container, .signup-container, .profile-page) ul {
         width: 90%;
         justify-self: center;
         margin-bottom: 5px;
@@ -482,6 +482,7 @@
         justify-content: space-between;
         margin: 5px 0;
     }
-    #passInputContainer {
+    #passInputContainer, #passChangeContainer {
         margin: 0.8rem auto;
     }
+
